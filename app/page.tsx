@@ -36,7 +36,7 @@ export default function Home() {
       <section className="hero">
         <HeroImage alt="Detail ucha s několika piercingy a stříbrnými šperky" />
         <div className="hero-shade" />
-        <div className="hero-topline"><span>[ PIERCINGOVÉ STUDIO / PRAHA ]</span><span>50°03&apos;58.6&quot;N / 14°27&apos;05.9&quot;E</span></div>
+        <div className="hero-topline"><span>[ PIERCINGOVÉ STUDIO / PRAHA ]</span><a className="hero-coords" href="https://maps.app.goo.gl/gQLt5m7vFCdRuKzTA" target="_blank" rel="noopener noreferrer" aria-label="Otevřít Black Lotus v Google Maps">50°03&apos;52.3&quot;N / 14°27&apos;09.9&quot;E <span><ArrowIcon /></span></a></div>
         <div className="hero-copy">
           <p className="eyebrow light">BLACK LOTUS® / OD ROKU 2015</p>
           <h1>PIERCING<br />S DŮRAZEM<br />NA DETAIL</h1>
