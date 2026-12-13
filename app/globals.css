@@ -866,3 +866,22 @@ html:has(.article-lightbox[open]){overflow:hidden}
   .reviews-list{column-gap:16px}
   .reviews-card{padding-right:16px}
 }
+
+/* PIERCEŘI na telefonu: vodorovný pás dvou karet s náznakem další karty (jen CSS, bez JS).
+   Karta + odkaz na rezervaci tvoří jeden sloupec; odkaz POZNAT NÁŠ TÝM zůstává pod pásem. */
+@media(max-width:600px){
+  .team-grid{
+    grid-template-columns:repeat(2,75%);grid-template-rows:auto auto;column-gap:12px;row-gap:24px;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);scroll-padding-inline:14px
+  }
+  .team-grid::-webkit-scrollbar{display:none}
+  .team-grid>.team-card:first-of-type{grid-column:1;grid-row:1;scroll-snap-align:start}
+  .team-grid>.team-card:last-of-type{grid-column:2;grid-row:1;scroll-snap-align:end}
+  .team-grid>.team-book-alex{grid-column:1;grid-row:2}
+  .team-grid>.team-book-maky{grid-column:2;grid-row:2;margin-bottom:0}
+  .team-grid .team-card-summary h3{overflow-wrap:anywhere}
+  /* Rozbalený popis zvětší jen svou kartu; v zavřeném stavu mají obě karty stejnou výšku. */
+  .team-grid>.team-card{align-self:start}
+  .team-grid .team-card-summary p{min-height:3em}
+}
