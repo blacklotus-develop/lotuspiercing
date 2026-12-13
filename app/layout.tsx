@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { OG_IMAGE, SEARCH_INDEXING, SITE_NAME, SITE_URL, studioJsonLd } from "./seo";
+import SmoothScroll from "./smooth-scroll";
+import ScrollReveal from "./scroll-reveal";
 
 // Общие настройки для всех страниц. Заголовок, описание и canonical каждая страница задаёт сама.
 export const metadata: Metadata = {
@@ -25,6 +27,8 @@ export default function RootLayout({
     <html lang="cs">
       <body className="antialiased">
         {children}
+        <SmoothScroll />
+        <ScrollReveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(studioJsonLd) }} />
       </body>
     </html>
