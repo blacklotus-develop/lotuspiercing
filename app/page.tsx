@@ -9,7 +9,8 @@ import GiftBanner from "./gift-banner";
 import MaterialsSection from "./materials-section";
 import ServicesShowcase from "./services-showcase";
 import { faqItems } from "./home-faq-items";
-import { InstagramPreview, ReviewsPreview } from "./integration-preview";
+import { InstagramPreview } from "./integration-preview";
+import ReviewsSection from "./reviews-section";
 
 const MAP_URL = "https://maps.app.goo.gl/gQLt5m7vFCdRuKzTA";
 
@@ -28,6 +29,9 @@ export const metadata = pageMetadata({
 
 
 
+// Stránka se obnovuje jednou denně, aby recenze z Google byly aktuální.
+export const revalidate = 86400;
+
 export default function Home() {
   return (
     <main>
@@ -45,7 +49,7 @@ export default function Home() {
             <Link href="/booking" className="button button-light">REZERVOVAT TERMÍN <span><ArrowIcon /></span></Link>
           </div>
         </div>
-        <div className="scroll-mark">POSUN / 01—08</div>
+        <div className="scroll-mark">POSUN / 01—09</div>
       </section>
 
       <section className="proof-grid frame">
@@ -126,16 +130,16 @@ export default function Home() {
         </div>
       </section>
 
-      <ReviewsPreview lang="cs" />
+      <ReviewsSection lang="cs" />
 
       <section className="faq-home frame section-space" aria-labelledby="faq-home-title">
-        <SectionIndex index="07" label="PŘED NÁVŠTĚVOU" />
+        <SectionIndex index="08" label="PŘED NÁVŠTĚVOU" />
         <div className="section-title-row"><h2 id="faq-home-title">Co je dobré<br />vědět?</h2><p>Rezervace, ceny, nezletilí a další organizační otázky. Péči o piercing a hojení najdete v <Link href="/care">průvodci péčí</Link>.</p></div>
         <HomeFaq items={faqItems("cs")} />
       </section>
 
       <section className="visit frame section-space">
-        <SectionIndex index="08" label="NÁVŠTĚVA" />
+        <SectionIndex index="09" label="NÁVŠTĚVA" />
         <h2>JSME PŘIPRAVENI,<br />AŽ BUDETE VY.</h2>
         <div className="visit-details">
           <div><span>STUDIO</span><p>Petrohradská 388/22<br />Praha 10 — Vršovice</p></div>

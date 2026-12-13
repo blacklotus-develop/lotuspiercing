@@ -9,7 +9,8 @@ import GiftBanner from "../gift-banner";
 import MaterialsSection from "../materials-section";
 import ServicesShowcase from "../services-showcase";
 import { faqItems } from "../home-faq-items";
-import { InstagramPreview, ReviewsPreview } from "../integration-preview";
+import { InstagramPreview } from "../integration-preview";
+import ReviewsSection from "../reviews-section";
 
 const MAP_URL = "https://maps.app.goo.gl/gQLt5m7vFCdRuKzTA";
 
@@ -28,6 +29,9 @@ export const metadata = pageMetadata({
 
 
 
+// Stránka se obnovuje jednou denně, aby recenze z Google byly aktuální.
+export const revalidate = 86400;
+
 export default function EnglishHome() {
   return <main>
     <Header lang="en" />
@@ -37,7 +41,7 @@ export default function EnglishHome() {
       <div className="hero-shade" />
       <div className="hero-topline"><span>[ PIERCING STUDIO / PRAGUE ]</span><a className="hero-coords" href="https://maps.app.goo.gl/gQLt5m7vFCdRuKzTA" target="_blank" rel="noopener noreferrer" aria-label="Open Black Lotus in Google Maps">50°03&apos;52.3&quot;N / 14°27&apos;09.9&quot;E <span><ArrowIcon /></span></a></div>
       <div className="hero-copy"><p className="eyebrow light">BLACK LOTUS® / SINCE 2015</p><h1>PIERCING<br />FOR THE<br />HUMAN BODY.</h1><div className="hero-action-row"><p>Precision application. Implant-grade titanium.<br />A calm, professional approach.</p><Link href="/en/booking" className="button button-light">BOOK APPOINTMENT <span><ArrowIcon /></span></Link></div></div>
-      <div className="scroll-mark">SCROLL / 01—08</div>
+      <div className="scroll-mark">SCROLL / 01—09</div>
     </section>
 
     <section className="proof-grid frame"><a href={MAP_URL} target="_blank" rel="noopener noreferrer" className="proof-link" aria-label="700+ Google reviews — open the reviews on Google Maps"><strong>700+</strong><span>GOOGLE REVIEWS</span></a><div><strong>12</strong><span>YEARS OF EXPERIENCE</span></div><div><strong>7000+</strong><span>COMPLETED PIERCINGS</span></div></section>
@@ -74,11 +78,11 @@ export default function EnglishHome() {
 
     <section className="journal frame section-space"><SectionIndex index="06" label="JOURNAL" /><div className="section-title-row"><h2>Field notes.</h2><Link href="/en/journal" className="text-link">ALL ARTICLES <span><ArrowIcon /></span></Link></div><div className="article-grid has-covers"><Link href="/en/journal/first-piercing-step-by-step"><CoverImage lang="en" slug="first-piercing-step-by-step" sizes="(max-width: 900px) 104px, 33vw" /><span>GUIDE / 08 MIN</span><h3>Your first piercing, step by step</h3><p>From consultation to your first studio check-up.</p><b><ArrowIcon /></b></Link><Link href="/en/journal/anatomy-and-piercing"><CoverImage lang="en" slug="anatomy-and-piercing" sizes="(max-width: 900px) 104px, 33vw" /><span>ANATOMY / 07 MIN</span><h3>Why not every piercing suits everyone</h3><p>How anatomy affects placement, jewelry choice and long-term results.</p><b><ArrowIcon /></b></Link><Link href="/en/journal/titanium-vs-surgical-steel"><CoverImage lang="en" slug="titanium-vs-surgical-steel" sizes="(max-width: 900px) 104px, 33vw" /><span>MATERIALS / 09 MIN</span><h3>Titanium vs. surgical steel</h3><p>What belongs in a fresh piercing and how to recognize quality jewelry.</p><b><ArrowIcon /></b></Link></div></section>
 
-    <ReviewsPreview lang="en" />
+    <ReviewsSection lang="en" />
 
-    <section className="faq-home frame section-space" aria-labelledby="faq-home-title"><SectionIndex index="07" label="BEFORE YOUR VISIT" /><div className="section-title-row"><h2 id="faq-home-title">Good<br />to know.</h2><p>Booking, prices, minors and other practical questions. Aftercare and healing are covered in our <Link href="/en/care">care guide</Link>.</p></div><HomeFaq items={faqItems("en")} /></section>
+    <section className="faq-home frame section-space" aria-labelledby="faq-home-title"><SectionIndex index="08" label="BEFORE YOUR VISIT" /><div className="section-title-row"><h2 id="faq-home-title">Good<br />to know.</h2><p>Booking, prices, minors and other practical questions. Aftercare and healing are covered in our <Link href="/en/care">care guide</Link>.</p></div><HomeFaq items={faqItems("en")} /></section>
 
-    <section className="visit frame section-space"><SectionIndex index="08" label="VISIT" /><h2>READY<br />WHEN<br />YOU ARE.</h2><div className="visit-details"><div><span>STUDIO</span><p>Petrohradská 388/22<br />Prague 10 — Vršovice</p></div><div><span>CONTACT</span><p><a href="tel:+420777547240">+420 777 547 240</a><br /><a href="mailto:piercingprague@gmail.com">piercingprague@gmail.com</a></p></div><Link href="/en/booking" className="round-link" aria-label="Book an appointment">BOOK<br /><ArrowIcon /></Link></div></section>
+    <section className="visit frame section-space"><SectionIndex index="09" label="VISIT" /><h2>READY<br />WHEN<br />YOU ARE.</h2><div className="visit-details"><div><span>STUDIO</span><p>Petrohradská 388/22<br />Prague 10 — Vršovice</p></div><div><span>CONTACT</span><p><a href="tel:+420777547240">+420 777 547 240</a><br /><a href="mailto:piercingprague@gmail.com">piercingprague@gmail.com</a></p></div><Link href="/en/booking" className="round-link" aria-label="Book an appointment">BOOK<br /><ArrowIcon /></Link></div></section>
     <Footer lang="en" />
   </main>;
 }

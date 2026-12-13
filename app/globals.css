@@ -665,23 +665,7 @@ h1,h2,h3{overflow-wrap:break-word}
 .preview-ig-tile b{font-weight:600}
 .preview-ig-tile i{font-style:normal;color:var(--muted)}
 .preview-ig-links{display:flex;flex-wrap:wrap;gap:0 40px}
-.preview-rev{display:grid;grid-template-columns:minmax(200px,.4fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
-.preview-rev-score b{display:block;font-size:clamp(72px,8vw,120px);font-weight:400;letter-spacing:-.06em;line-height:1}
-.preview-stars{display:block;letter-spacing:3px;margin:10px 0;color:var(--muted)}
-.preview-rev-score small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
-.preview-rev h2{font-size:clamp(40px,5vw,72px);font-weight:400;line-height:.95;letter-spacing:-.06em;margin:0}
-.preview-rev-note{font-size:12px;color:var(--muted);margin:14px 0 26px}
-.preview-rev-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
-.preview-rev-list>div{padding:16px 16px 16px 0;border-right:1px solid var(--line);display:grid;gap:8px;align-content:start}
-.preview-rev-list>div+div{padding-left:16px}
-.preview-rev-list>div:last-child{border-right:0}
-.preview-rev-list i{display:block;height:6px;border-bottom:1px dashed #aeb5b3}
-.preview-rev-list i.short{width:60%}
-.preview-rev-list small{font-size:10px;color:var(--muted)}
-.preview-rev-list>div>b{font-size:10px;letter-spacing:.1em;font-weight:600;margin-top:8px}
-.preview-rev-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line)}
-.preview-arrows{display:flex;gap:6px}.preview-arrows span{width:36px;height:36px;border:1px solid var(--line);display:grid;place-items:center}
-@media(max-width:900px){.preview-ig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.preview-ig-tile:nth-child(n+7){display:none}.preview-rev{grid-template-columns:1fr}.preview-rev-list{grid-template-columns:1fr}.preview-rev-list>div{border-right:0;padding:16px 0}.preview-rev-list>div+div{display:none}}
+@media(max-width:900px){.preview-ig-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.preview-ig-tile:nth-child(n+7){display:none}}
 
 /* SLUŽBY — interaktivní katalog (desktop: seznam + panel, mobil: akordeon) */
 .svc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:start}
@@ -836,4 +820,49 @@ html:has(.article-lightbox[open]){overflow:hidden}
 @media(max-width:600px){
   .hero-topline{flex-direction:column;align-items:flex-start;gap:4px}
   .hero-coords{padding:16px 24px 16px 0;margin:-16px -24px -16px 0}
+}
+
+/* Úvodní stránka: RECENZE z Google (app/reviews-section.tsx). */
+.reviews-layout{display:grid;grid-template-columns:minmax(200px,.4fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.reviews-score b{display:block;font-size:clamp(72px,8vw,120px);font-weight:400;letter-spacing:-.06em;line-height:1}
+.reviews-stars{display:block;letter-spacing:3px;font-size:14px;color:var(--ink);margin:12px 0 8px}
+.reviews-stars span{color:var(--line)}
+.reviews-score small{display:block;font-size:13px;color:var(--muted)}
+.reviews-attribution{display:inline-block;margin-top:14px;font-size:12px;font-weight:500;white-space:nowrap;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.reviews-main h2{font-size:clamp(40px,5vw,72px);font-weight:400;line-height:.95;letter-spacing:-.06em;margin:0}
+.reviews-note{font-size:12px;color:var(--muted);margin:14px 0 26px}
+.reviews-list{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px) / 3);column-gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-top:1px solid var(--ink);overscroll-behavior-x:contain}
+.reviews-list::-webkit-scrollbar{display:none}
+.reviews-card{scroll-snap-align:start;display:flex;flex-direction:column;gap:12px;padding:20px 20px 24px 0;border-right:1px solid var(--line);min-width:0}
+.reviews-card:last-child{border-right:0}
+.reviews-card .reviews-stars{margin:0;font-size:12px}
+.reviews-text{margin:0;font-size:15px;line-height:1.55;color:#2f3534;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.reviews-translated{font-size:11px;color:var(--muted)}
+.reviews-author{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:8px}
+.reviews-author img{width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.reviews-author div{display:grid;min-width:0}
+.reviews-author a,.reviews-author span{font-size:13px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reviews-author a:hover{text-decoration:underline;text-underline-offset:3px}
+.reviews-author small{font-size:12px;color:var(--muted)}
+.reviews-read{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;margin-bottom:-12px;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--ink);text-decoration:underline transparent;text-underline-offset:4px;transition:text-decoration-color .2s ease}
+.reviews-read:hover,.reviews-read:focus-visible{text-decoration-color:currentColor}
+.reviews-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding-top:16px}
+.reviews-foot .text-link{margin-top:0}
+.reviews-arrows{display:flex;gap:8px}
+.reviews-arrows[hidden]{display:none}
+.reviews-arrows button{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;transition:border-color .2s ease,opacity .2s ease}
+.reviews-arrows button:hover:not(:disabled){border-color:var(--ink)}
+.reviews-arrows button:disabled{opacity:.35;cursor:default}
+@media(max-width:900px){
+  .reviews-layout{grid-template-columns:1fr;gap:36px}
+  .reviews-list{grid-auto-columns:calc((100% - 20px) / 2)}
+}
+@media(max-width:600px){
+  .reviews-score{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:end}
+  .reviews-score b{grid-row:1/4;font-size:72px}
+  .reviews-stars{margin:0}
+  .reviews-attribution{margin-top:4px;justify-self:start}
+  .reviews-list{grid-auto-columns:86%}
+  .reviews-list{column-gap:16px}
+  .reviews-card{padding-right:16px}
 }
