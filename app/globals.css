@@ -1207,3 +1207,6 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
   .price-browser .price-list b{font-size:17px}
   .booking-band>p{font-size:11px}
 }
+
+/* Telefon: v hlavičce jen monogram BL, bez nápisu */
+@media(max-width:600px){.site-header .brand>span:not(.brand-monogram){display:none}}

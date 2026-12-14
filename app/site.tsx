@@ -21,7 +21,7 @@ export function Header({ lang = "cs", slug = "", switchSlug }: { lang?: Lang; sl
   const bookingHref = "https://n571820.alteg.io/";
   return (
     <header className="site-header">
-      <Link href={homeHref} className="brand" aria-label={lang === "cs" ? "Black Lotus — domů" : "Black Lotus — home"}><span className="brand-monogram" aria-hidden="true" /><span>BLACK LOTUS®<small>{lang === "cs" ? "PIERCINGOVÉ STUDIO / PRAHA" : "PIERCING STUDIO / PRAGUE"}</small></span></Link>
+      <Link href={homeHref} className="brand" aria-label={lang === "cs" ? "Black Lotus — domů" : "Black Lotus — home"}><span className="brand-monogram" aria-hidden="true" /><span>BLACK LOTUS<small>{lang === "cs" ? "PIERCINGOVÉ STUDIO / PRAHA" : "PIERCING STUDIO / PRAGUE"}</small></span></Link>
       <MainNav lang={lang} />
       <div className="header-actions">
         <a href="https://www.instagram.com/lotus.piercing/" className="header-ig" target="_blank" rel="noopener noreferrer">INSTAGRAM <ArrowIcon /></a>
@@ -36,7 +36,7 @@ export function Header({ lang = "cs", slug = "", switchSlug }: { lang?: Lang; sl
 export function Footer({ lang = "cs" }: { lang?: Lang }) {
   return (
     <footer className="footer frame">
-      <div className="footer-brand"><span className="brand-monogram brand-monogram-footer" role="img" aria-label="Black Lotus" /><h2>BLACK LOTUS®</h2><p>{lang === "cs" ? "PIERCINGOVÉ STUDIO / PRAHA" : "PIERCING STUDIO / PRAGUE"}</p></div>
+      <div className="footer-brand"><span className="brand-monogram brand-monogram-footer" role="img" aria-label="Black Lotus" /><h2>BLACK LOTUS</h2><p>{lang === "cs" ? "PIERCINGOVÉ STUDIO / PRAHA" : "PIERCING STUDIO / PRAGUE"}</p></div>
       <div><span>{lang === "cs" ? "NAVIGACE" : "NAVIGATION"}</span>{nav[lang].map(([label, page]) => <Link key={page} href={pathFor(lang, page)}>{label}</Link>)}</div>
       <div><span>{lang === "cs" ? "KONTAKT" : "CONTACT"}</span><a href="tel:+420777547240">+420 777 547 240</a><a href="mailto:piercingprague@gmail.com">piercingprague@gmail.com</a><p>Petrohradská 388/22<br />Praha 10 — Vršovice</p></div>
       <div><span>{lang === "cs" ? "SOCIÁLNÍ SÍTĚ" : "SOCIAL"}</span><a href="https://www.instagram.com/lotus.piercing/">INSTAGRAM <ArrowIcon /></a><a href="https://www.facebook.com/blpiercingstudio/">FACEBOOK <ArrowIcon /></a></div>
