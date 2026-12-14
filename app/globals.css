@@ -1210,3 +1210,7 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
 
 /* Telefon: v hlavičce jen monogram BL, bez nápisu */
 @media(max-width:600px){.site-header .brand>span:not(.brand-monogram){display:none}}
+
+/* EN hero: „WITH AN EYE“ drží pohromadě; na úzkém telefonu se nadpis lehce zmenší, aby zůstal na 3 řádcích */
+.hero h1 .nowrap{white-space:nowrap}
+@media(max-width:600px){.home .hero h1.hero-title-fit{font-size:min(60px,15vw)}}

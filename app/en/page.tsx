@@ -40,7 +40,7 @@ export default function EnglishHome() {
       <HeroImage alt="Close-up of an ear with several piercings and silver jewelry" />
       <div className="hero-shade" />
       <div className="hero-topline"><span>[ PIERCING STUDIO / PRAGUE ]</span><a className="hero-coords" href="https://maps.app.goo.gl/gQLt5m7vFCdRuKzTA" target="_blank" rel="noopener noreferrer" aria-label="Open Black Lotus in Google Maps">50°03&apos;52.3&quot;N / 14°27&apos;09.9&quot;E <span><ArrowIcon /></span></a></div>
-      <div className="hero-copy"><p className="eyebrow light">BLACK LOTUS / SINCE 2015</p><h1>PIERCING<br />FOR THE<br />HUMAN BODY.</h1><div className="hero-action-row"><p>Precision application. Implant-grade titanium.<br />A calm, professional approach.</p><Link href="/en/booking" className="button button-light">BOOK APPOINTMENT <span><ArrowIcon /></span></Link></div></div>
+      <div className="hero-copy"><p className="eyebrow light">BLACK LOTUS / SINCE 2015</p><h1 className="hero-title-fit">PIERCING<br /><span className="nowrap">WITH AN EYE</span><br />FOR DETAIL</h1><div className="hero-action-row"><p>Precision application. Implant-grade titanium.<br />A calm, professional approach.</p><Link href="/en/booking" className="button button-light">BOOK APPOINTMENT <span><ArrowIcon /></span></Link></div></div>
       <div className="scroll-mark">SCROLL / 01—09</div>
     </section>
 
