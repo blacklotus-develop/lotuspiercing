@@ -34,7 +34,7 @@ export const revalidate = 86400;
 
 export default function Home() {
   return (
-    <main>
+    <main className="home">
       <Header lang="cs" />
 
       <section className="hero">

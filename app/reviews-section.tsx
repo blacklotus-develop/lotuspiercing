@@ -33,6 +33,7 @@ export default async function ReviewsSection({ lang }: { lang: Lang }) {
   const score = data.rating.toLocaleString(lang === "cs" ? "cs-CZ" : "en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   return <section className="reviews frame section-space" aria-labelledby="reviews-title">
     <SectionIndex index={c.index} label={c.label} />
+    <div className="section-title-row"><h2 id="reviews-title">{c.title}</h2><p className="reviews-note">{c.note}</p></div>
     <div className="reviews-layout">
       <div className="reviews-score">
         <b>{score}</b>
@@ -41,8 +42,6 @@ export default async function ReviewsSection({ lang }: { lang: Lang }) {
         <a className="reviews-attribution" href={data.mapsUri} target="_blank" rel="noopener noreferrer" translate="no">Google Maps</a>
       </div>
       <div className="reviews-main">
-        <h2 id="reviews-title">{c.title}</h2>
-        <p className="reviews-note">{c.note}</p>
         <ReviewsTrack prevLabel={c.prev} nextLabel={c.next} allHref={data.mapsUri} allLabel={<>{c.all} <span><ArrowIcon /></span></>}>
           {data.reviews.map((r, i) => <li key={i} className="reviews-card">
             <Stars value={r.rating} label={c.stars(r.rating)} />

@@ -896,3 +896,151 @@ html.lenis{scroll-behavior:auto}
 .reveal.reveal-in{opacity:1;translate:none;transition:opacity .6s cubic-bezier(.22,.61,.36,1) var(--reveal-delay,0ms),translate .6s cubic-bezier(.22,.61,.36,1) var(--reveal-delay,0ms)}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;translate:none}}
 @media print{.reveal{opacity:1!important;translate:none!important}}
+
+/* ==========================================================================
+   HLAVNÍ STRÁNKA v2 — jednotná mřížka, rytmus a typografie (schéma „Black Lotus — новая схема главной“).
+   Okraje stránky platí pro celý web (hlavička, patička a obsah lícují); vše ostatní jen pro <main class="home">.
+   ========================================================================== */
+:root{--gutter:clamp(24px,4.45vw,64px);--edge:max(var(--gutter),calc((100vw - 1440px)/2))}
+@media(min-width:601px){
+  .frame{width:min(100% - 2*var(--gutter),1440px)}
+  .site-header,.footer{padding-inline:var(--edge)}
+  .footer.frame{width:100%}
+}
+@media(min-width:901px){
+  .hero-topline{left:var(--edge);right:var(--edge)}
+  .hero-copy{left:var(--edge);width:min(820px,calc(100% - 2*var(--gutter)))}
+  .scroll-mark{right:var(--gutter)}
+}
+/* Drobné texty v patičce: 9 px → 11 px */
+.footer>div>span,.copyright{font-size:11px}
+
+/* Rytmus a typografie jen na hlavní stránce */
+.home{--space-section:clamp(72px,8.9vw,128px);--space-heading:clamp(40px,4.45vw,64px);--type-section:clamp(40px,4.45vw,64px);--type-card:clamp(20px,1.95vw,28px)}
+.home .section-index{font-size:11px;margin-bottom:24px}
+.home .section-index i{width:40px}
+.home .section-title-row h2{line-height:1;letter-spacing:-.04em}
+.home .section-title-row p{font-size:17px;line-height:1.53;max-width:400px}
+.home .section-title-row p.reviews-note{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+@media(min-width:901px){
+  .home .section-title-row{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:0}
+  .home .section-title-row>h2{grid-column:1/span 7}
+  .home .section-title-row>p,.home .section-title-row>.text-link{grid-column:9/span 4}
+  .home .section-title-row>.text-link{justify-self:end}
+}
+
+/* HERO */
+.home .hero h1{font-size:clamp(60px,7.8vw,112px)}
+.home .hero .eyebrow{font-size:11px}
+.home .hero-action-row p{font-size:17px;line-height:1.53}
+.home .hero-topline,.home .scroll-mark{font-size:11px}
+
+/* ČÍSLA: popisek přímo pod číslem */
+.home .proof-grid>div,.home .proof-grid>.proof-link{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:16px;padding:44px 32px 40px}
+.home .proof-grid strong{line-height:1}
+.home .proof-grid span{font-size:11px;letter-spacing:.12em;text-align:left;max-width:none}
+@media(max-width:600px){.home .proof-grid>div,.home .proof-grid>.proof-link{padding:24px 18px;gap:10px}}
+
+/* SLUŽBY: seznam 5 sloupců + odkaz pod ním, fotka 6 sloupců */
+.home .svc-side .text-link{margin-top:40px}
+@media(min-width:901px){
+  .home .svc{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .home .svc-side{grid-column:1/span 5;position:sticky;top:110px}
+  .home .svc-list{position:static}
+  .home .svc-panel{grid-column:7/span 6;gap:24px}
+  .home .svc-row{min-height:72px;padding-block:0}
+  .home .svc-photos img{aspect-ratio:4/3}
+  .home .svc-info h3{font-size:clamp(24px,2vw,28px);margin-bottom:12px}
+}
+
+/* PROSTOR: text a tlačítko dole vlevo */
+.home .studio-visual h2{font-size:clamp(44px,5.6vw,80px);line-height:.98;letter-spacing:-.045em;margin:24px 0 40px}
+@media(min-width:601px){
+  .home .studio-visual{height:720px;min-height:0}
+  .home .studio-visual-copy{justify-content:flex-end;padding-block:72px}
+  .home .studio-visual-copy .button{align-self:flex-start}
+}
+.home .studio-links strong{font-size:clamp(20px,1.55vw,22px)}
+.home .studio-links p{font-size:15px}
+.home .studio-links span{font-size:11px}
+@media(min-width:901px){.home .studio-links a{padding:32px 24px 40px 0}.home .studio-links a+a{padding-left:24px}}
+
+/* LIDÉ: rezervace jako tlačítko přes celou šířku karty */
+.home .team-grid{margin-bottom:48px}
+@media(min-width:601px){
+  .home .team-book-link{justify-self:stretch;justify-content:space-between;min-height:52px;margin-top:-12px;padding:0 24px;border:1px solid rgba(16,19,19,.28);font-size:11px;font-weight:600;letter-spacing:.12em;transition:border-color .2s ease}
+  .home .team-book-link:hover,.home .team-book-link:focus-visible{border-color:var(--ink)}
+}
+@media(min-width:601px) and (max-width:900px){.home .team-book-maky{margin-bottom:0}}
+.home .team-footer{padding-top:24px}
+.home .team-footer p{font-size:15px}
+
+/* MATERIÁLY: text 5 sloupců, fotka 6 sloupců */
+.home .materials{padding-block:var(--space-section)}
+.home .materials h2{font-size:var(--type-section);line-height:1;letter-spacing:-.04em;margin-bottom:32px}
+.home .materials .section-index{margin-bottom:24px}
+.home .materials-copy>p{font-size:17px;line-height:1.53}
+.home .materials-spec dt{font-size:11px}
+@media(min-width:901px){
+  .home .materials{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .home .materials-copy{grid-column:1/span 5}
+  .home .materials-photo{grid-column:7/span 6;max-width:none}
+  .home .materials-photo img{aspect-ratio:5/4}
+}
+
+/* PŘED & PO: dva sloupce „Před“ a „Po“ */
+.home .knowledge-links strong{font-size:clamp(20px,1.7vw,24px)}
+@media(min-width:901px){
+  .home .knowledge-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column;column-gap:24px;border-top:0}
+  .home .knowledge-links a{min-height:80px;padding-block:20px}
+  .home .knowledge-links a:nth-child(odd){border-top:1px solid #aeb5b3}
+}
+.home .knowledge .text-link{margin-top:48px}
+
+/* DÁRKOVÝ POUKAZ: větší texty */
+.home .gift-banner{min-height:440px}
+.home .gift-banner-copy{padding-block:96px}
+.home .gift-banner-label{font-size:11px;margin-bottom:24px}
+.home .gift-banner h2{font-size:clamp(40px,3.9vw,56px);line-height:1}
+.home .gift-banner-text{font-size:17px;line-height:1.53;max-width:420px;margin-top:24px}
+.home .gift-banner .button{margin-top:40px}
+@media(max-width:600px){.home .gift-banner-copy{padding-block:56px 0}}
+
+/* ČLÁNKY: karty bez rámečků, fotky 4:3 */
+.home .article-grid span{font-size:11px}
+.home .article-grid p{font-size:15px;line-height:1.47}
+@media(min-width:901px){
+  .home .article-grid{column-gap:24px;border-top:0}
+  .home .article-grid.has-covers a{padding:0 0 56px;border-right:0}
+  .home .article-grid.has-covers img{aspect-ratio:4/3;margin-bottom:20px}
+  .home .article-grid.has-covers h3{font-size:22px;line-height:1.27;letter-spacing:-.02em;margin:12px 0 8px}
+  .home .article-grid b{bottom:16px;right:0}
+}
+
+/* RECENZE: běžná hlavička sekce, pod ní hodnocení (3 sloupce) + karty (9 sloupců) */
+.home .reviews-score b{font-size:clamp(64px,6.1vw,88px)}
+@media(min-width:901px){
+  .home .reviews-layout{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .home .reviews-score{grid-column:1/span 3;padding-right:24px;border-right:1px solid var(--line)}
+  .home .reviews-main{grid-column:4/span 9}
+}
+.home .reviews-foot{margin-top:24px}
+
+/* FAQ: vlevo nadpis, vpravo otázky */
+.home .faq-home .care-guide-faq-item button{padding-block:20px;font-size:clamp(17px,1.35vw,19px)}
+@media(min-width:901px){
+  main.home section.frame.section-space.faq-home{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:24px;align-items:start;border-top:1px solid var(--line);padding-top:var(--space-section)}
+  .home .faq-home>.section-index{grid-column:1/span 4;grid-row:1}
+  .home .faq-home>.section-title-row{grid-column:1/span 4;grid-row:2;display:block;margin:0;position:sticky;top:120px}
+  .home .faq-home>.section-title-row p{margin-top:32px;max-width:340px}
+  .home .faq-home>.home-faq-list{grid-column:6/span 7;grid-row:1/span 2;margin-top:0}
+}
+@media(max-width:900px){.home .faq-home .home-faq-list{margin-top:0}}
+
+/* NÁVŠTĚVA: vlastní světlé pozadí přes celou šířku */
+main.home section.frame.section-space.visit{padding-block:var(--space-section);border-top:0;background:#ecece7;box-shadow:0 0 0 100vmax #ecece7;clip-path:inset(0 -100vmax)}
+.home .visit h2{font-size:clamp(44px,6.7vw,96px);line-height:.98;letter-spacing:-.045em}
+.home .visit-details{margin-top:72px}
+.home .visit-details span{font-size:11px}
+.home .visit-details p{font-size:18px;line-height:1.5}
+@media(max-width:600px){.home .visit h2{font-size:clamp(36px,9.5vw,54px)}.home .visit-details{margin-top:40px}}

@@ -67,6 +67,8 @@ export default function ServicesShowcase({ lang, index }: { lang: Lang; index: s
     <SectionIndex index={index} label={t.label} />
     <div className="section-title-row"><h2>{t.title}</h2><p>{t.intro}</p></div>
     <div className="svc">
+      {/* Seznam + odkaz na ceník hned pod ním (na počítači drží spolu při posouvání) */}
+      <div className="svc-side">
       <ul className="svc-list">
         {t.items.map((c, i) => <li key={c.title} className={open === i ? "is-open" : undefined}>
           <button type="button" className={`service-row svc-row ${shown === i ? "is-active" : ""}`}
@@ -83,6 +85,8 @@ export default function ServicesShowcase({ lang, index }: { lang: Lang; index: s
           </div>
         </li>)}
       </ul>
+      <Link href={t.href} className="text-link">{t.all} <span><ArrowIcon /></span></Link>
+      </div>
       {/* Desktop: panel vybrané kategorie — vrstvy leží na sobě, takže se výška nemění */}
       <div className="svc-panel">
         <div className="svc-photos" aria-hidden="true">
@@ -93,6 +97,5 @@ export default function ServicesShowcase({ lang, index }: { lang: Lang; index: s
         </div>
       </div>
     </div>
-    <Link href={t.href} className="text-link">{t.all} <span><ArrowIcon /></span></Link>
   </section>;
 }

@@ -33,7 +33,7 @@ export const metadata = pageMetadata({
 export const revalidate = 86400;
 
 export default function EnglishHome() {
-  return <main>
+  return <main className="home">
     <Header lang="en" />
 
     <section className="hero">
