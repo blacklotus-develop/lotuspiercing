@@ -1039,11 +1039,11 @@ html.lenis{scroll-behavior:auto}
 
 /* NÁVŠTĚVA: vlastní světlé pozadí přes celou šířku */
 main.home section.frame.section-space.visit{padding-block:var(--space-section);border-top:0;background:#ecece7;box-shadow:0 0 0 100vmax #ecece7;clip-path:inset(0 -100vmax)}
-.home .visit h2{font-size:clamp(44px,6.7vw,96px);line-height:.98;letter-spacing:-.045em}
+.home .visit h2{font-size:var(--type-section);line-height:1.04;letter-spacing:-.05em}
 .home .visit-details{margin-top:72px}
 .home .visit-details span{font-size:11px}
 .home .visit-details p{font-size:18px;line-height:1.5}
-@media(max-width:600px){.home .visit h2{font-size:clamp(36px,9.5vw,54px)}.home .visit-details{margin-top:40px}}
+@media(max-width:600px){.home .visit h2{font-size:var(--type-section)}.home .visit-details{margin-top:40px}}
 
 /* ===== MENU v3: CENÍK ▾ · STUDIO ▾ · PÉČE ▾ · KONTAKT (desktop panely + mobilní akordeon) ===== */
 .main-nav-list{display:flex;gap:clamp(22px,2.8vw,44px);list-style:none;margin:0;padding:0}
