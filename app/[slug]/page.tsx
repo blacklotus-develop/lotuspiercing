@@ -139,7 +139,7 @@ const pages: Record<string, () => React.ReactNode> = { studio: () => <StudioPage
 const seo: Record<string, { title: string; description: string }> = {
   studio: {
     title: "Studio a tým | Black Lotus Piercing Praha",
-    description: "Piercingové studio v Praze 10 – Vršovicích. Seznamte se s piercery Alexem a Maky, s naším sterilizačním procesem a s tím, jak probíhá návštěva.",
+    description: "Piercingové studio v Praze. Seznamte se s piercery Alexem a Maky, s naším sterilizačním procesem a s tím, jak probíhá návštěva.",
   },
   cenik: {
     title: "Ceník piercingu Praha | Black Lotus Piercing Studio",

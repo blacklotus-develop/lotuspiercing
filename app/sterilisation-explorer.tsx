@@ -70,33 +70,37 @@ const content = {
   ],
 } satisfies Record<Lang, Array<{ title: string; text: string; image: string; alt: string }>>;
 
+// Počítač: vlevo kroky, vpravo fotka celá (3:2), mění se podle otevřeného kroku.
+// Telefon a tablet: fotka se ukáže přímo pod otevřeným krokem.
 export default function SterilisationExplorer({ lang }: { lang: Lang }) {
   const stages = content[lang];
   const [active, setActive] = useState(0);
+  const current = stages[active];
 
   return (
-    <div className="sterilisation-explorer">
-      <div className="sterilisation-steps" role="list">
+    <div className="st-explorer">
+      <div className="st-steps" role="list">
         {stages.map((stage, index) => {
           const isActive = active === index;
           const number = String(index + 1).padStart(2, "0");
           return (
-            <div className={`sterilisation-step ${isActive ? "is-active" : ""}`} key={stage.title} role="listitem" onMouseEnter={() => setActive(index)}>
-              <button type="button" aria-expanded={isActive} aria-controls={`sterilisation-panel-${lang}-${index}`} onClick={() => setActive(index)}>
+            <div className={`st-step ${isActive ? "is-active" : ""}`} key={stage.title} role="listitem">
+              <button type="button" aria-expanded={isActive} aria-controls={`st-step-${lang}-${index}`} onClick={() => setActive(index)}>
                 <span>{number}</span>
                 <strong>{stage.title}</strong>
                 <i aria-hidden="true">{isActive ? "−" : "+"}</i>
               </button>
-              <div id={`sterilisation-panel-${lang}-${index}`} className="sterilisation-step-copy" aria-hidden={!isActive}>
+              <div id={`st-step-${lang}-${index}`} className="st-step-copy" hidden={!isActive}>
                 <p>{stage.text}</p>
+                <img className="st-step-photo" src={stage.image} alt={stage.alt} loading="lazy" />
               </div>
             </div>
           );
         })}
       </div>
-      <figure className="sterilisation-visual" aria-live="polite">
-        <img key={stages[active].image} src={stages[active].image} alt={stages[active].alt} loading="lazy" />
-        <figcaption>{String(active + 1).padStart(2, "0")} / {stages[active].title}</figcaption>
+      <figure className="st-explorer-photo" aria-live="polite">
+        <img key={current.image} src={current.image} alt={current.alt} loading="lazy" />
+        <figcaption>{String(active + 1).padStart(2, "0")} / {current.title}</figcaption>
       </figure>
     </div>
   );

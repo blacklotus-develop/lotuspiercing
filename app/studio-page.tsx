@@ -1,10 +1,11 @@
 import ArrowIcon from "./arrow-icon";
 import SterilisationExplorer from "./sterilisation-explorer";
+import StudioTabs from "./studio-tabs";
 import { Footer, Header, type Lang } from "./site";
 
 const copy = {
   cs: {
-    tagline: "Piercing s důrazem na detail.",
+    intro: "Piercing v Praze s důrazem na detail. Seznamte se s naším studiem, piercery a postupem sterilizace.",
     onPage: "NA STRÁNCE",
     nav: [["Náš příběh", "story"], ["Pierceři", "team"], ["Sterilizace", "sterilisation"], ["Průběh návštěvy", "visit"]],
     introAlt: "Recepce a vitríny se šperky v Black Lotus Piercing Studio",
@@ -16,7 +17,7 @@ const copy = {
       "Žádné dva piercingy nejsou úplně stejné. Každému sluší něco jiného — a právě v hledání toho správného detailu vidíme krásu naší práce. Největší radost nám dělá úsměv v zrcadle a klienti, kteří se k nám vracejí.",
     ],
     stats: [["700+", "recenzí"], ["12 let", "praxe"], ["7000+", "provedených piercingů"]],
-    teamLabel: "NÁŠ TÝM",
+    teamLabel: "02 / NÁŠ TÝM",
     teamTitle: "Lidé za Black Lotus.",
     teamIntro: "Každý máme svůj styl a přístup. Spojuje nás preciznost, cit pro detail a radost z dobře odvedené práce.",
     alexRole: "Zakladatel studia · Piercer",
@@ -25,10 +26,12 @@ const copy = {
     makyText: "Maky si zakládá na pečlivosti, klidném přístupu a příjemné atmosféře. Každému klientovi věnuje pozornost a pomáhá najít piercing, který odpovídá jeho představám i anatomii.",
     alexAlt: "Alex — zakladatel studia a piercer Black Lotus",
     makyAlt: "Maky — piercerka Black Lotus",
-    sterilisationLabel: "STERILIZACE NÁSTROJŮ",
+    alexBook: "REZERVOVAT U ALEXE",
+    makyBook: "REZERVOVAT U MAKY",
+    sterilisationLabel: "03 / STERILIZACE NÁSTROJŮ",
     sterilisationTitle: "Bezpečnost má svůj postup.",
     sterilisationIntro: "Čistota a bezpečnost jsou základem naší práce. Každý opakovaně použitelný nástroj prochází důkladným čištěním a před samotným použitím také parní sterilizací.",
-    visitLabel: "PRŮBĚH NÁVŠTĚVY",
+    visitLabel: "04 / PRŮBĚH NÁVŠTĚVY",
     visitTitle: "Jak probíhá návštěva?",
     visitIntro: "Na každého klienta si vyhrazujeme celou hodinu. Chceme, abyste měli dostatek času na otázky, výběr šperku i samotný zákrok. Bez spěchu a zbytečného stresu.",
     visitAlt: "Konzultace a příprava piercingu s klientkou",
@@ -40,12 +43,13 @@ const copy = {
       ["Samotný piercing", "Piercing provádíme pomocí sterilní jednorázové jehly, nikoliv pistole. Dbáme na přesnost, hygienu a co nejšetrnější provedení zákroku."],
       ["Následná péče", "Vysvětlíme vám, jak o nový piercing pečovat, co očekávat během hojení a kdy přijít na kontrolu. Pokud budete mít později otázky, můžete se na nás obrátit."],
     ],
+    ctaLabel: "REZERVACE",
     ctaTitle: "Těšíme se na vás.",
     ctaText: "Přijďte s vlastní představou, nebo ji společně najdeme.",
     ctaButton: "REZERVOVAT TERMÍN",
   },
   en: {
-    tagline: "Piercing with attention to detail.",
+    intro: "Piercing in Prague with an eye for detail. Meet our studio, our piercers and our sterilisation process.",
     onPage: "ON THIS PAGE",
     nav: [["Our story", "story"], ["Piercers", "team"], ["Sterilisation", "sterilisation"], ["Your visit", "visit"]],
     introAlt: "Reception and jewellery displays at Black Lotus Piercing Studio",
@@ -57,7 +61,7 @@ const copy = {
       "Every person is different and no two piercings are exactly alike. This is where we see the beauty of our work — helping people find something that highlights their individuality. And when we see their smile in the mirror or they return to us years later, it reminds us why we love this work.",
     ],
     stats: [["700+", "reviews"], ["12 years", "of experience"], ["7000+", "piercings performed"]],
-    teamLabel: "OUR TEAM",
+    teamLabel: "02 / OUR TEAM",
     teamTitle: "People behind Black Lotus.",
     teamIntro: "We each have our own style and approach. What connects us is precision, an eye for detail and the satisfaction of work done well.",
     alexRole: "Studio founder · Piercer",
@@ -66,10 +70,12 @@ const copy = {
     makyText: "Maky values precision, a calm approach and a comfortable atmosphere. She gives every client her full attention and helps them find a piercing that suits both their idea and their anatomy.",
     alexAlt: "Alex — Black Lotus studio founder and piercer",
     makyAlt: "Maky — piercer at Black Lotus",
-    sterilisationLabel: "INSTRUMENT STERILISATION",
+    alexBook: "BOOK WITH ALEX",
+    makyBook: "BOOK WITH MAKY",
+    sterilisationLabel: "03 / INSTRUMENT STERILISATION",
     sterilisationTitle: "Safety follows a process.",
     sterilisationIntro: "Cleanliness and safety are the foundation of our work. Every reusable instrument is thoroughly cleaned and steam sterilised immediately before use.",
-    visitLabel: "YOUR VISIT",
+    visitLabel: "04 / YOUR VISIT",
     visitTitle: "What happens during your visit?",
     visitIntro: "We reserve a full hour for every client. We want you to have enough time for questions, jewelry selection and the procedure itself. Without rushing or unnecessary stress.",
     visitAlt: "Consultation and preparation for a piercing with a client",
@@ -81,92 +87,81 @@ const copy = {
       ["The piercing", "We pierce with a sterile single-use needle, never a piercing gun. We focus on precision, hygiene and the gentlest possible procedure."],
       ["Aftercare", "We explain how to care for your new piercing, what to expect during healing and when to return for a check-up. If questions come up later, you can always contact us."],
     ],
+    ctaLabel: "BOOKING",
     ctaTitle: "We look forward to seeing you.",
     ctaText: "Come with an idea of your own, or we will find it together.",
     ctaButton: "BOOK APPOINTMENT",
   },
 } satisfies Record<Lang, Record<string, string | string[][] | string[]>>;
 
+// Rozvržení podle schématu (stejná pravidla jako Ceník):
+// hlavička stránky → lepicí záložky sekcí → foto recepce 2:1 → příběh → čísla → tým → sterilizace → návštěva → tmavý pás s rezervací.
 export default function StudioPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
+  const s = (key: keyof typeof t) => t[key] as string;
+  const head = (label: string, title: string, intro: string) => (
+    <div className="st-head"><div><p className="st-label">{label}</p><h2>{title}</h2></div><p>{intro}</p></div>
+  );
+  const piercer = (name: string, img: string, alt: string, role: string, text: string, book: string, href: string) => (
+    <article className="st-piercer">
+      <img src={img} alt={alt} loading="lazy" />
+      <span>{role}</span>
+      <h3>{name}</h3>
+      <p>{text}</p>
+      <a className="button button-outline" href={href}>{book} <ArrowIcon /></a>
+    </article>
+  );
   return (
-    <main className="page page-studio studio-v3">
+    <main className="page page-studio studio-v4">
       <Header lang={lang} slug="studio" />
 
-      <section className="studio-v3-hero frame">
-        <div className="studio-v3-hero-main">
-          <div className="studio-v3-hero-copy">
-            <p className="eyebrow">01 / STUDIO</p>
-            <h1>STUDIO</h1>
-            <p>{t.tagline as string}</p>
-          </div>
-          <nav className="studio-v3-nav" aria-label={t.onPage as string}>
-            <span>{t.onPage as string}</span>
-            {(t.nav as string[][]).map(([label, id], index) => <a key={id} href={`#${id}`}><b>{String(index + 1).padStart(2, "0")}</b><em>{label}</em></a>)}
-          </nav>
-        </div>
-        <div className="studio-v3-hero-image"><img src="/assets/studio-intro-reception.webp" alt={t.introAlt as string} /></div>
+      <section className="page-hero frame">
+        <p className="eyebrow">01 / STUDIO</p>
+        <h1>STUDIO</h1>
+        <p className="page-intro">{s("intro")}</p>
       </section>
 
-      <section id="story" className="studio-story frame studio-anchor">
-        <p className="studio-kicker">{t.storyLabel as string}</p>
-        <h2>{t.storyTitle as string}</h2>
-        <div className="studio-story-columns">
-          <p>{(t.story as string[])[0]}</p>
-          <div>
-            <p>{(t.story as string[])[1]}</p>
-            <p>{(t.story as string[])[2]}</p>
-          </div>
-        </div>
+      <StudioTabs label={s("onPage")} items={t.nav as string[][]} />
+
+      <div className="st-photo frame"><img src="/assets/studio-intro-reception.webp" alt={s("introAlt")} /></div>
+
+      <section id="story" className="st-section st-story frame">
+        <div><p className="st-label">{s("storyLabel")}</p><h2>{s("storyTitle")}</h2></div>
+        <div className="st-story-text">{(t.story as string[]).map(p => <p key={p.slice(0, 20)}>{p}</p>)}</div>
       </section>
 
-      <section className="studio-stats frame" aria-label={lang === "cs" ? "Black Lotus v číslech" : "Black Lotus in numbers"}>
+      <section className="st-stats frame" aria-label={lang === "cs" ? "Black Lotus v číslech" : "Black Lotus in numbers"}>
         {(t.stats as string[][]).map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}
       </section>
 
-      <section id="team" className="studio-team frame studio-anchor">
-        <div className="studio-section-head">
-          <p className="studio-kicker">{t.teamLabel as string}</p>
-          <h2>{t.teamTitle as string}</h2>
-          <p>{t.teamIntro as string}</p>
-        </div>
-        <div className="studio-team-grid">
-          <article>
-            <div className="studio-team-image"><img src="/assets/studio-alex-portrait.webp" alt={t.alexAlt as string} loading="lazy" /></div>
-            <h3>ALEX</h3><span>{t.alexRole as string}</span><p>{t.alexText as string}</p>
-          </article>
-          <article>
-            <div className="studio-team-image"><img src="/assets/studio-maky-portrait.webp" alt={t.makyAlt as string} loading="lazy" /></div>
-            <h3>MAKY</h3><span>{t.makyRole as string}</span><p>{t.makyText as string}</p>
-          </article>
+      <section id="team" className="st-section st-team frame">
+        {head(s("teamLabel"), s("teamTitle"), s("teamIntro"))}
+        <div className="st-team-grid">
+          {piercer("Alex", "/assets/studio-alex-portrait.webp", s("alexAlt"), s("alexRole"), s("alexText"), s("alexBook"), "https://n1487262.alteg.io/")}
+          {piercer("Maky", "/assets/studio-maky-portrait.webp", s("makyAlt"), s("makyRole"), s("makyText"), s("makyBook"), "https://n1487261.alteg.io/")}
         </div>
       </section>
 
-      <section id="sterilisation" className="studio-sterilisation studio-anchor">
+      <section id="sterilisation" className="st-section st-steril">
         <div className="frame">
-          <div className="studio-section-head">
-            <p className="studio-kicker">{t.sterilisationLabel as string}</p>
-            <h2>{t.sterilisationTitle as string}</h2>
-            <p>{t.sterilisationIntro as string}</p>
-          </div>
+          {head(s("sterilisationLabel"), s("sterilisationTitle"), s("sterilisationIntro"))}
           <SterilisationExplorer lang={lang} />
         </div>
       </section>
 
-      <section id="visit" className="studio-visit frame studio-anchor">
-        <div className="studio-visit-image"><img src="/assets/studio-visit-process.webp" alt={t.visitAlt as string} loading="lazy" /></div>
-        <div className="studio-visit-content">
-          <p className="studio-kicker">{t.visitLabel as string}</p>
-          <h2>{t.visitTitle as string}</h2>
-          <p className="studio-visit-intro">{t.visitIntro as string}</p>
+      <section id="visit" className="st-section st-visit frame">
+        {head(s("visitLabel"), s("visitTitle"), s("visitIntro"))}
+        <div className="st-visit-grid">
+          <img src="/assets/studio-visit-process.webp" alt={s("visitAlt")} loading="lazy" />
           <ol>{(t.visitSteps as string[][]).map(([title, text], index) => <li key={title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
         </div>
       </section>
 
-      <section className="studio-final-cta frame">
-        <h2>{t.ctaTitle as string}</h2>
-        <p>{t.ctaText as string}</p>
-        <a className="button button-dark" href="https://n571820.alteg.io/">{t.ctaButton as string} <ArrowIcon /></a>
+      <section className="booking-band frame st-cta">
+        <p>{s("ctaLabel")}</p>
+        <h2>{s("ctaTitle")}</h2>
+        <p className="st-cta-text">{s("ctaText")}</p>
+        <a className="button button-light" href="https://n571820.alteg.io/">{s("ctaButton")} <ArrowIcon /></a>
       </section>
 
       <Footer lang={lang} />
