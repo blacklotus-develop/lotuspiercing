@@ -1214,3 +1214,19 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
 /* EN hero: „WITH AN EYE“ drží pohromadě; na úzkém telefonu se nadpis lehce zmenší, aby zůstal na 3 řádcích */
 .hero h1 .nowrap{white-space:nowrap}
 @media(max-width:600px){.home .hero h1.hero-title-fit{font-size:min(60px,15vw)}}
+
+/* ===== DÁRKOVÝ POUKAZ: dvě podoby (tištěný / digitální) podle e-shopu ===== */
+.voucher-options{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.voucher-option{display:flex;flex-direction:column;padding:40px;border:1px solid var(--line);background:var(--white)}
+.voucher-option>span{font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.voucher-option strong{margin:48px 0 24px;font-size:var(--type-section);font-weight:400;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.voucher-option>p{margin:0;max-width:440px;font-size:17px;line-height:26px}
+.voucher-option ul{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.voucher-option li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:22px}
+.voucher-option .button{position:static;width:100%;margin-top:auto}
+.voucher-option>p:not(.voucher-other),.voucher-option ul{margin-bottom:32px}
+.voucher-option>p:not(.voucher-other)+ul{margin-top:-12px}
+.voucher-option .voucher-other{margin:-12px 0 32px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px;line-height:22px;color:var(--muted)}
+.voucher-other a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.voucher-options{grid-template-columns:1fr}}
+@media(max-width:600px){.voucher-option{padding:24px}.voucher-option strong{margin-top:32px;white-space:normal}}

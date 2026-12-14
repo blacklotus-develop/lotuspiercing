@@ -10,6 +10,7 @@ import StudioPage from "../studio-page";
 import BookingPage from "../booking-page";
 import CarePage from "../care-page";
 import ContactPage from "../contact-page";
+import GiftCardOptions from "../gift-card-options";
 
 const priceGroups = [
   {
@@ -127,13 +128,8 @@ function Booking() {
 }
 
 function GiftCard() {
-  const values = ["1 000 Kč", "1 500 Kč", "2 000 Kč", "3 000 Kč"];
-  return <PageShell lang="cs" slug="gift-card" eyebrow="08 / DÁRKOVÝ POUKAZ" title={<>DÁREK,<br />KTERÝ ZŮSTANE.</>} intro="Dárkový poukaz Black Lotus můžete objednat v digitální nebo tištěné podobě. Hodnotu si zvolíte podle sebe.">
-    <section className="action-page frame">
-      <div className="action-intro"><SectionIndex index="01" label="HODNOTA POUKAZU" /><h2>Vyberte<br />hodnotu.</h2></div>
-      <div className="voucher-grid">{values.map(value => <a key={value} href="https://lotusjewelry.cz/kategorie-produktu/darkove-poukazy/"><span>BLACK LOTUS / GIFT</span><strong>{value}</strong><b>OBJEDNAT <ArrowIcon /></b></a>)}</div>
-      <div className="booking-info"><div><span>DIGITÁLNÍ</span><p>Praktická varianta, kterou vám po potvrzení zašleme e-mailem.</p></div><div><span>TIŠTĚNÝ</span><p>Fyzický poukaz připravený k osobnímu vyzvednutí ve studiu.</p></div></div>
-    </section>
+  return <PageShell lang="cs" slug="gift-card" eyebrow="08 / DÁRKOVÝ POUKAZ" title={<>DÁREK,<br />KTERÝ ZŮSTANE.</>} intro="Dárkový poukaz Black Lotus objednáte v našem e-shopu, v tištěné nebo digitální podobě.">
+    <GiftCardOptions lang="cs" />
   </PageShell>;
 }
 

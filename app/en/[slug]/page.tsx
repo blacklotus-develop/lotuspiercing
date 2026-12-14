@@ -10,6 +10,7 @@ import StudioPage from "../../studio-page";
 import BookingPage from "../../booking-page";
 import CarePage from "../../care-page";
 import ContactPage from "../../contact-page";
+import GiftCardOptions from "../../gift-card-options";
 
 const priceGroups = [
   {
@@ -127,13 +128,8 @@ function Booking() {
 }
 
 function GiftCard() {
-  const values = ["1,000 CZK", "1,500 CZK", "2,000 CZK", "3,000 CZK"];
-  return <PageShell lang="en" slug="gift-card" eyebrow="08 / GIFT CARD" title={<>A GIFT<br />THAT STAYS.</>} intro="Black Lotus gift cards are available digitally or in print. Choose the value that suits you.">
-    <section className="action-page frame">
-      <div className="action-intro"><SectionIndex index="01" label="GIFT CARD VALUE" /><h2>Choose<br />a value.</h2></div>
-      <div className="voucher-grid">{values.map(value => <a key={value} href="https://lotusjewelry.cz/kategorie-produktu/darkove-poukazy/"><span>BLACK LOTUS / GIFT</span><strong>{value}</strong><b>ORDER <ArrowIcon /></b></a>)}</div>
-      <div className="booking-info"><div><span>DIGITAL</span><p>A practical option delivered by email after confirmation.</p></div><div><span>PRINTED</span><p>A physical gift card prepared for collection at the studio.</p></div></div>
-    </section>
+  return <PageShell lang="en" slug="gift-card" eyebrow="08 / GIFT CARD" title={<>A GIFT<br />THAT STAYS.</>} intro="Order a Black Lotus gift card in our e-shop, printed or digital.">
+    <GiftCardOptions lang="en" />
   </PageShell>;
 }
 
