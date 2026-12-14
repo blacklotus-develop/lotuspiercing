@@ -12,7 +12,7 @@ export type MenuContent = {
   care: { label: string; href: string; title: string; links: MenuLink[]; articlesTitle: string; articles: MenuArticle[]; allArticles: MenuLink };
   contact: MenuLink;
   instagram: { handle: string; href: string; note: string; avatar: "studio" | string }[];
-  book: string; bookLong: string; open: (label: string) => string; overview: (label: string) => string;
+  book: string; bookLong: string; open: (label: string) => string;
 };
 
 const IG_STUDIO = "https://www.instagram.com/lotus.piercing/";
@@ -69,7 +69,7 @@ export const menu: Record<MenuLang, MenuContent> = {
       { handle: "@maky.piercing", href: IG_MAKY, note: "Práce Maky", avatar: "/assets/menu/maky.webp" },
     ],
     book: "REZERVOVAT", bookLong: "REZERVOVAT TERMÍN",
-    open: label => `Otevřít podnabídku ${label}`, overview: label => `STRÁNKA ${label}`,
+    open: label => `Otevřít podnabídku ${label}`,
   },
   en: {
     prices: {
@@ -121,6 +121,6 @@ export const menu: Record<MenuLang, MenuContent> = {
       { handle: "@maky.piercing", href: IG_MAKY, note: "Maky's work", avatar: "/assets/menu/maky.webp" },
     ],
     book: "BOOK", bookLong: "BOOK APPOINTMENT",
-    open: label => `Open ${label} submenu`, overview: label => `${label} PAGE`,
+    open: label => `Open ${label} submenu`,
   },
 };

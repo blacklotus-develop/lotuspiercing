@@ -17,12 +17,16 @@ export default function MobileMenu({ lang, switchHref, bookingHref, homeHref }: 
   const [open, setOpen] = useState<GroupKey | null>(null);
   const close = () => dialog.current?.close();
 
-  const group = (key: GroupKey, label: string, body: React.ReactNode) => {
+  // Nadpis skupiny otevírá stránku, tlačítko „+“ vedle něj rozbalí podnabídku.
+  const group = (key: GroupKey, label: string, href: string, body: React.ReactNode) => {
     const isOpen = open === key;
     return <div className={`mobile-acc-group ${isOpen ? "is-open" : ""}`}>
-      <button type="button" className="mobile-acc-head" aria-expanded={isOpen} aria-controls={`mobile-acc-${key}`} onClick={() => setOpen(isOpen ? null : key)}>
-        <span>{label.toLowerCase()}</span><b aria-hidden="true">+</b>
-      </button>
+      <div className="mobile-acc-row">
+        <a href={href} className="mobile-acc-link" onClick={close}>{label.toLowerCase()}</a>
+        <button type="button" className="mobile-acc-toggle" aria-expanded={isOpen} aria-controls={`mobile-acc-${key}`} aria-label={t.open(label.toLowerCase())} onClick={() => setOpen(isOpen ? null : key)}>
+          <b aria-hidden="true">+</b>
+        </button>
+      </div>
       <div id={`mobile-acc-${key}`} className="mobile-acc-body" hidden={!isOpen}>{body}</div>
     </div>;
   };
@@ -39,22 +43,21 @@ export default function MobileMenu({ lang, switchHref, bookingHref, homeHref }: 
         </div>
       </div>
       <nav className="mobile-navigation-links mobile-acc">
-        {group("prices", t.prices.label, <>
+        {group("prices", t.prices.label, t.prices.href, <>
           <p className="mobile-acc-title">{t.prices.zonesTitle}</p>
           {t.prices.zones.map(z => sub(z.label, z.href))}
           <p className="mobile-acc-title">{t.prices.beforeTitle}</p>
           {t.prices.before.map(l => sub(l.label, l.href))}
-          <div className="mobile-acc-foot"><a href={t.prices.href} onClick={close}>{t.prices.all} <ArrowIcon /></a><a href={t.prices.gift.href} onClick={close}>{t.prices.gift.label.toUpperCase()} <ArrowIcon /></a></div>
+          <div className="mobile-acc-foot"><a href={t.prices.gift.href} onClick={close}>{t.prices.gift.label.toUpperCase()} <ArrowIcon /></a></div>
         </>)}
-        {group("studio", t.studio.label, <>
+        {group("studio", t.studio.label, t.studio.href, <>
           {t.studio.links.map(l => sub(l.label, l.href))}
-          <div className="mobile-acc-foot"><a href={t.studio.href} onClick={close}>{t.overview(t.studio.label)} <ArrowIcon /></a></div>
         </>)}
-        {group("care", t.care.label, <>
+        {group("care", t.care.label, t.care.href, <>
           {t.care.links.map(l => sub(l.label, l.href))}
           <p className="mobile-acc-title">{t.care.articlesTitle}</p>
           {t.care.articles.map(a => sub(a.label, a.href))}
-          <div className="mobile-acc-foot"><a href={t.care.href} onClick={close}>{t.overview(t.care.label)} <ArrowIcon /></a><a href={t.care.allArticles.href} onClick={close}>{t.care.allArticles.label} <ArrowIcon /></a></div>
+          <div className="mobile-acc-foot"><a href={t.care.allArticles.href} onClick={close}>{t.care.allArticles.label} <ArrowIcon /></a></div>
         </>)}
         <a className="mobile-acc-head" href={t.contact.href} onClick={close}><span>{t.contact.label.toLowerCase()}</span><ArrowIcon /></a>
       </nav>
