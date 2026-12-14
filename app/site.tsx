@@ -1,12 +1,13 @@
 import MobileMenu from "./mobile-menu";
+import MainNav from "./main-nav";
 import ArrowIcon from "./arrow-icon";
 import Link from "./native-link";
 
 export type Lang = "cs" | "en";
 
 const nav = {
-  cs: [["STUDIO", "studio"], ["CENÍK", "cenik"], ["PRÁCE", "work"], ["PÉČE", "care"], ["ČLÁNKY", "journal"], ["KONTAKT", "contact"]],
-  en: [["STUDIO", "studio"], ["PRICES", "cenik"], ["WORK", "work"], ["CARE", "care"], ["JOURNAL", "journal"], ["CONTACT", "contact"]],
+  cs: [["CENÍK", "cenik"], ["STUDIO", "studio"], ["PÉČE", "care"], ["ČLÁNKY", "journal"], ["KONTAKT", "contact"]],
+  en: [["PRICES", "cenik"], ["STUDIO", "studio"], ["CARE", "care"], ["JOURNAL", "journal"], ["CONTACT", "contact"]],
 };
 
 const pathFor = (lang: Lang, slug = "") => {
@@ -18,15 +19,15 @@ export function Header({ lang = "cs", slug = "", switchSlug }: { lang?: Lang; sl
   const switchHref = pathFor(lang === "cs" ? "en" : "cs", switchSlug ?? slug);
   const homeHref = pathFor(lang);
   const bookingHref = "https://n571820.alteg.io/";
-  const links = nav[lang].map(([label, page]) => [label, pathFor(lang, page)]);
   return (
     <header className="site-header">
       <Link href={homeHref} className="brand" aria-label={lang === "cs" ? "Black Lotus — domů" : "Black Lotus — home"}><span className="brand-monogram" aria-hidden="true" /><span>BLACK LOTUS®<small>{lang === "cs" ? "PIERCINGOVÉ STUDIO / PRAHA" : "PIERCING STUDIO / PRAGUE"}</small></span></Link>
-      <nav aria-label={lang === "cs" ? "Hlavní navigace" : "Main navigation"}>{links.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+      <MainNav lang={lang} />
       <div className="header-actions">
+        <a href="https://www.instagram.com/lotus.piercing/" className="header-ig" target="_blank" rel="noopener noreferrer">INSTAGRAM <ArrowIcon /></a>
         <Link href={switchHref} className="lang-switch" hrefLang={lang === "cs" ? "en" : "cs"} aria-label={lang === "cs" ? "Switch to English" : "Přepnout do češtiny"}><span className={lang === "cs" ? "active-language" : ""}>CZ</span> / <span className={lang === "en" ? "active-language" : ""}>EN</span></Link>
         <Link href={bookingHref} className="book-link">{lang === "cs" ? "REZERVOVAT" : "BOOK"} <ArrowIcon /></Link>
-        <MobileMenu lang={lang} links={links.map(([label, href]) => ({label, href}))} switchHref={switchHref} bookingHref={bookingHref} homeHref={homeHref} />
+        <MobileMenu lang={lang} switchHref={switchHref} bookingHref={bookingHref} homeHref={homeHref} />
       </div>
     </header>
   );
