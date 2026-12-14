@@ -1139,3 +1139,71 @@ main.home section.frame.section-space.visit{padding-block:var(--space-section);b
 .mobile-ig .ig-avatar{width:30px;height:30px}
 .mobile-ig .ig-avatar-studio .brand-monogram{width:18px;height:18px}
 .mobile-navigation-links .mobile-acc-body svg{font-size:14px}
+
+/* ===== VNITŘNÍ STRÁNKY v2: společná pravidla (stejný systém jako hlavní stránka) ===== */
+main.page{--space-section:clamp(72px,8.9vw,128px);--space-heading:clamp(40px,4.45vw,64px);--type-section:clamp(40px,4.45vw,64px);--type-card:clamp(20px,1.95vw,28px)}
+/* Úvod stránky: štítek → nadpis vlevo, úvodní text vpravo na spodní linii nadpisu */
+main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
+.page-code{display:none}
+.page-hero .eyebrow{display:flex;align-items:center;gap:16px;margin:0 0 24px;color:var(--muted)}
+.page-hero .eyebrow::after{content:"";width:40px;height:1px;background:currentColor}
+@media(min-width:901px){
+  main.page .page-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end}
+  .page-hero .eyebrow{grid-column:1/-1}
+  .page-hero h1{grid-column:1/span 7}
+  main.page .page-intro{grid-column:8/span 5;margin:0;max-width:none;font-size:22px;line-height:32px}
+  main.page .page-intro-link{grid-column:8/span 5;margin:24px 0 0}
+}
+@media(max-width:900px){main.page .page-intro{font-size:20px;line-height:30px;margin:24px 0 0}}
+@media(max-width:600px){main.page .page-hero{padding-top:64px;padding-bottom:40px}}
+/* Nadpisy sekcí a odstupy: Studio a Péče na stejných hodnotách */
+.studio-v3{--studio-space:var(--space-section)}
+.studio-v3 h2{font-size:var(--type-section);line-height:1.04}
+.studio-v3 .footer-brand h2{font-size:34px;line-height:1.2;letter-spacing:-.05em}
+@media(min-width:601px){.care-guide-section{padding-block:var(--space-section)}.care-guide-section h2{font-size:var(--type-section);line-height:1.04}}
+/* Nejmenší písmo 11 px */
+.section-index,.object-note,.spec-grid dt,.portrait-code,.work-grid figcaption,.archive figcaption,.article-grid span,.visit-details span,.footer-brand p,.sub-visual span,.bio-grid span,.number-list span,.care-grid span,.timeline span,.article-index span,.article-index b,.action-option span,.booking-info span,.voucher-grid span,.article-hero>p,.article-body section>span,.journal-search>span,.journal-result-meta>span,.team-more,.booking-piercer-button,.studio-intro-copy>span,.studio-v3-nav>span,.studio-v3-nav b,.studio-kicker,.sterilisation-step button span,.sterilisation-visual figcaption,.studio-visit li>span,.care-guide-index,.care-guide-consent .button,.contact-block .contact-index,.studio-links span,.svc-info-label,.materials-spec dt,.gift-banner-label,.proof-grid span,.hero-topline,.scroll-mark{font-size:11px}
+
+@media(max-width:600px){.team-card-bio>summary,.team-card-bio-mobile>summary{font-size:11px}}
+
+/* ===== CENÍK v2 ===== */
+.price-browser-section.sub-section{padding-top:0}
+.price-tabs-label{display:none}
+.price-browser .price-tabs{position:sticky;top:74px;z-index:5;gap:8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(244,244,241,.96);backdrop-filter:blur(12px)}
+.price-browser .price-tabs button{min-height:40px;padding:0 16px;border-radius:0;font-size:11px;font-weight:600;letter-spacing:.12em}
+.price-browser .price-panel-heading{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;padding:96px 0 64px}
+.price-browser .price-panel-heading>span{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:0;margin-bottom:24px;font-size:11px;font-weight:400;letter-spacing:.12em}
+.price-browser .price-panel-heading>span::after{content:"";width:40px;height:1px;background:currentColor}
+.price-browser .price-panel-heading>div{display:contents}
+.price-browser .price-panel-heading h2{grid-column:1/span 7;margin:0;font-size:var(--type-section);line-height:1;letter-spacing:-.04em}
+.price-browser .price-panel-heading p{grid-column:9/span 4;margin:0;font-size:17px;line-height:26px}
+.price-browser .price-head,.price-browser .price-list>div{grid-template-columns:40px minmax(0,1fr) auto;gap:16px}
+.price-browser .price-head{padding:0 0 12px;font-size:11px;letter-spacing:.12em}
+.price-browser .price-head span:first-child{visibility:hidden}
+.price-browser .price-list>div{min-height:72px;padding-block:12px}
+.price-browser .price-list span{font-size:11px;letter-spacing:.1em}
+.price-browser .price-list strong{font-size:24px;line-height:1.25;letter-spacing:-.02em}
+.price-browser .price-list strong small{margin-top:2px;font-size:13px}
+.price-browser .price-list b{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-browser-section .price-note{font-size:13px;line-height:20px;margin-top:24px}
+@media(min-width:901px){
+  .price-browser .price-ear-layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+  .price-browser .price-ear-layout>.ear-scheme{grid-column:1/span 5;position:sticky;top:186px;margin:0}
+  .price-browser .price-ear-table{grid-column:7/span 6}
+  .price-browser-section .price-note{margin-left:calc((100% + 24px)/2)}
+  .booking-band{padding:64px}
+  .booking-band>p{display:flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.6)}
+  .booking-band>p::after{content:"";width:40px;height:1px;background:currentColor}
+  .booking-band h2{margin-top:24px;font-size:var(--type-section);line-height:1;letter-spacing:-.04em}
+  .booking-band .button{top:auto;bottom:64px;right:64px}
+}
+@media(max-width:900px){.price-browser .price-panel-heading{display:block}.price-browser .price-panel-heading>div{display:block}.price-browser .price-panel-heading p{margin-top:16px}}
+@media(max-width:600px){
+  .price-browser .price-tabs{top:64px;padding:12px 14px}
+  .price-browser .price-panel-heading{padding:56px 0 32px}
+  .price-browser .price-head,.price-browser .price-list>div{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+  .price-browser .price-list>div{min-height:60px;padding-block:10px}
+  .price-browser .price-list strong{font-size:20px}
+  .price-browser .price-list b{font-size:17px}
+  .booking-band>p{font-size:11px}
+}

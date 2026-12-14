@@ -102,6 +102,15 @@ export default function PriceList({ groups, labels }: PriceListProps) {
     window.history.replaceState(null, "", `#${id}`);
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     setActiveItem(null);
+    // Záložky se lepí pod hlavičkou: když je čtenář níž v tabulce, posunout na začátek nové kategorie.
+    const tabs = document.querySelector<HTMLElement>(".price-tabs");
+    const browser = tabs?.parentElement;
+    if (!tabs || !browser) return;
+    const stuck = browser.getBoundingClientRect().top < tabs.getBoundingClientRect().top - 1;
+    if (stuck) window.requestAnimationFrame(() => {
+      const panel = document.getElementById(`price-panel-${id}`);
+      if (panel) window.scrollTo({ top: window.scrollY + panel.getBoundingClientRect().top - tabs.getBoundingClientRect().bottom, behavior: "instant" });
+    });
   };
 
   return (
@@ -142,7 +151,7 @@ export default function PriceList({ groups, labels }: PriceListProps) {
             hidden={activeId !== group.id}
           >
             <div className="price-panel-heading">
-              <span>{String(groupIndex + 1).padStart(2, "0")} / {group.label}</span>
+              <span>{String(groupIndex + 1).padStart(2, "0")} / {String(groups.length).padStart(2, "0")}</span>
               <div>
                 <h2>{group.label}</h2>
                 <p>{group.description}</p>

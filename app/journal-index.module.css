@@ -23,7 +23,7 @@
 .search > span,
 .meta > span {
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: .12em;
 }
 
