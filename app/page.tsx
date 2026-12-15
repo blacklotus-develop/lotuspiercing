@@ -46,7 +46,7 @@ export default function Home() {
           <h1>PIERCING<br />S DŮRAZEM<br />NA DETAIL</h1>
           <div className="hero-action-row">
             <p>Precizní aplikace. Implantátový titan.<br />Klidný a profesionální přístup.</p>
-            <Link href="/booking" className="button button-light">REZERVOVAT TERMÍN <span><ArrowIcon /></span></Link>
+            <Link href="/rezervace" className="button button-light">REZERVOVAT TERMÍN <span><ArrowIcon /></span></Link>
           </div>
         </div>
         <div className="scroll-mark">POSUN / 01—09</div>
@@ -109,12 +109,12 @@ export default function Home() {
           <SectionIndex index="05" label="INFORMACE" />
           <div className="section-title-row"><h2>Před<br />& po.</h2><p>Vše, co potřebujete vědět před rezervací i během hojení.</p></div>
           <div className="knowledge-links">
-            <Link href="/journal/prvni-piercing-krok-za-krokem"><span>PŘED</span><strong>Příprava na první piercing</strong><b><ArrowIcon /></b></Link>
-            <Link href="/care#minors"><span>PŘED</span><strong>Informace pro nezletilé</strong><b><ArrowIcon /></b></Link>
-            <Link href="/care#aftercare"><span>PO</span><strong>Péče o nový piercing</strong><b><ArrowIcon /></b></Link>
-            <Link href="/care#healing"><span>PO</span><strong>Hojení a kontroly</strong><b><ArrowIcon /></b></Link>
+            <Link href="/clanky/prvni-piercing-krok-za-krokem"><span>PŘED</span><strong>Příprava na první piercing</strong><b><ArrowIcon /></b></Link>
+            <Link href="/pece#minors"><span>PŘED</span><strong>Informace pro nezletilé</strong><b><ArrowIcon /></b></Link>
+            <Link href="/pece#aftercare"><span>PO</span><strong>Péče o nový piercing</strong><b><ArrowIcon /></b></Link>
+            <Link href="/pece#healing"><span>PO</span><strong>Hojení a kontroly</strong><b><ArrowIcon /></b></Link>
           </div>
-          <Link href="/care" className="text-link">PÉČE O PIERCING <span><ArrowIcon /></span></Link>
+          <Link href="/pece" className="text-link">PÉČE O PIERCING <span><ArrowIcon /></span></Link>
         </div>
       </section>
 
@@ -122,11 +122,11 @@ export default function Home() {
 
       <section className="journal frame section-space">
         <SectionIndex index="06" label="ČLÁNKY" />
-        <div className="section-title-row"><h2>Poznámky<br />z praxe.</h2><Link href="/journal" className="text-link">VŠECHNY ČLÁNKY <span><ArrowIcon /></span></Link></div>
+        <div className="section-title-row"><h2>Poznámky<br />z praxe.</h2><Link href="/clanky" className="text-link">VŠECHNY ČLÁNKY <span><ArrowIcon /></span></Link></div>
         <div className="article-grid has-covers">
-          <Link href="/journal/prvni-piercing-krok-za-krokem"><CoverImage lang="cs" slug="prvni-piercing-krok-za-krokem" sizes="(max-width: 900px) 104px, 33vw" /><span>PRŮVODCE / 08 MIN</span><h3>První piercing: co čekat krok za krokem</h3><p>Od konzultace až po první kontrolu ve studiu.</p><b><ArrowIcon /></b></Link>
-          <Link href="/journal/proc-neni-kazdy-piercing-pro-kazdeho"><CoverImage lang="cs" slug="proc-neni-kazdy-piercing-pro-kazdeho" sizes="(max-width: 900px) 104px, 33vw" /><span>ANATOMIE / 07 MIN</span><h3>Proč není každý piercing pro každého</h3><p>Jak anatomie ovlivňuje umístění, výběr šperku i dlouhodobý výsledek.</p><b><ArrowIcon /></b></Link>
-          <Link href="/journal/titan-vs-chirurgicka-ocel"><CoverImage lang="cs" slug="titan-vs-chirurgicka-ocel" sizes="(max-width: 900px) 104px, 33vw" /><span>MATERIÁLY / 09 MIN</span><h3>Titan vs. chirurgická ocel</h3><p>Co patří do čerstvého piercingu a podle čeho poznat kvalitní šperk.</p><b><ArrowIcon /></b></Link>
+          <Link href="/clanky/prvni-piercing-krok-za-krokem"><CoverImage lang="cs" slug="prvni-piercing-krok-za-krokem" sizes="(max-width: 900px) 104px, 33vw" /><span>PRŮVODCE / 08 MIN</span><h3>První piercing: co čekat krok za krokem</h3><p>Od konzultace až po první kontrolu ve studiu.</p><b><ArrowIcon /></b></Link>
+          <Link href="/clanky/proc-neni-kazdy-piercing-pro-kazdeho"><CoverImage lang="cs" slug="proc-neni-kazdy-piercing-pro-kazdeho" sizes="(max-width: 900px) 104px, 33vw" /><span>ANATOMIE / 07 MIN</span><h3>Proč není každý piercing pro každého</h3><p>Jak anatomie ovlivňuje umístění, výběr šperku i dlouhodobý výsledek.</p><b><ArrowIcon /></b></Link>
+          <Link href="/clanky/titan-vs-chirurgicka-ocel"><CoverImage lang="cs" slug="titan-vs-chirurgicka-ocel" sizes="(max-width: 900px) 104px, 33vw" /><span>MATERIÁLY / 09 MIN</span><h3>Titan vs. chirurgická ocel</h3><p>Co patří do čerstvého piercingu a podle čeho poznat kvalitní šperk.</p><b><ArrowIcon /></b></Link>
         </div>
       </section>
 
@@ -134,7 +134,7 @@ export default function Home() {
 
       <section className="faq-home frame section-space" aria-labelledby="faq-home-title">
         <SectionIndex index="08" label="PŘED NÁVŠTĚVOU" />
-        <div className="section-title-row"><h2 id="faq-home-title">Co je dobré<br />vědět?</h2><p>Rezervace, ceny, nezletilí a další organizační otázky. Péči o piercing a hojení najdete v <Link href="/care">průvodci péčí</Link>.</p></div>
+        <div className="section-title-row"><h2 id="faq-home-title">Co je dobré<br />vědět?</h2><p>Rezervace, ceny, nezletilí a další organizační otázky. Péči o piercing a hojení najdete v <Link href="/pece">průvodci péčí</Link>.</p></div>
         <HomeFaq items={faqItems("cs")} />
       </section>
 
@@ -144,7 +144,7 @@ export default function Home() {
         <div className="visit-details">
           <div><span>STUDIO</span><p>Petrohradská 388/22<br />Praha 10 — Vršovice</p></div>
           <div><span>KONTAKT</span><p><a href="tel:+420777547240">+420 777 547 240</a><br /><a href="mailto:piercingprague@gmail.com">piercingprague@gmail.com</a></p></div>
-          <Link href="/booking" className="round-link" aria-label="Rezervovat termín">TERMÍN<br /><ArrowIcon /></Link>
+          <Link href="/rezervace" className="round-link" aria-label="Rezervovat termín">TERMÍN<br /><ArrowIcon /></Link>
         </div>
       </section>
       <Footer lang="cs" />

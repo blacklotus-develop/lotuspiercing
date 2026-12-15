@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Link from "../native-link";
 import { pageMetadata } from "../seo";
 import { PageShell } from "../site";
+import { CS_SLUG, keyFromCsSlug } from "../routes";
 import StudioPage from "../studio-page";
 import BookingPage from "../booking-page";
 import CarePage from "../care-page";
@@ -103,7 +104,7 @@ const priceGroups = [
 function Cenik() {
   return <PageShell lang="cs" slug="cenik" eyebrow="02 / CENÍK" title={<>CENÍK<br />PIERCINGU.</>} intro="Konečná cena vždy záleží na vybraném šperku. Uvedené ceny zahrnují základní šperk z prvotřídního titanu ASTM F-136 s vnitřním závitem, pokud není uvedeno jinak.">
     <section className="sub-section frame price-browser-section"><PriceList groups={priceGroups} labels={{ tabs: "NAVIGACE", item: "POLOŽKA", service: "SLUŽBA", price: "CENA / CZK", diagram: "ANATOMIE / SCHÉMA" }} /><p className="price-note">Před aplikací vždy potvrdíme výběr šperku i konečnou cenu. U základních piercingů je titanový šperk ASTM F-136 součástí uvedené ceny.</p></section>
-    <section className="booking-band frame"><p>[ KONZULTACE JE SOUČÁSTÍ APLIKACE ]</p><h2>Nejste si jistí,<br />co vám vyhovuje?</h2><Link href="/booking" className="button button-light">REZERVOVAT TERMÍN <ArrowIcon /></Link></section>
+    <section className="booking-band frame"><p>[ KONZULTACE JE SOUČÁSTÍ APLIKACE ]</p><h2>Nejste si jistí,<br />co vám vyhovuje?</h2><Link href="/rezervace" className="button button-light">REZERVOVAT TERMÍN <ArrowIcon /></Link></section>
   </PageShell>;
 }
 
@@ -169,10 +170,11 @@ const seo: Record<string, { title: string; description: string }> = {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const page = seo[slug];
-  if (!page) return {};
-  return pageMetadata({ lang: "cs", cs: `/${slug}`, en: `/en/${slug}`, ...page });
+  const key = keyFromCsSlug(slug);
+  const page = key && seo[key];
+  if (!key || !page) return {};
+  return pageMetadata({ lang: "cs", cs: `/${slug}`, en: `/en/${key}`, ...page });
 }
 
-export function generateStaticParams() { return [...Object.keys(pages), "piercing", "work"].map(slug => ({ slug })); }
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; if (slug === "piercing") permanentRedirect("/cenik"); if (slug === "work") permanentRedirect("/studio"); const Component = pages[slug]; if (!Component) notFound(); return <Component />; }
+export function generateStaticParams() { return [...Object.keys(pages).map(key => CS_SLUG[key]), "piercing", "work"].map(slug => ({ slug })); }
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; if (slug === "piercing") permanentRedirect("/cenik"); if (slug === "work") permanentRedirect("/studio"); const key = keyFromCsSlug(slug); const render = key ? pages[key] : undefined; if (!render) notFound(); return render(); }

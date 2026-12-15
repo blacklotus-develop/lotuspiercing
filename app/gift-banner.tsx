@@ -9,7 +9,7 @@ const copy = {
   cs: {
     label: "DÁRKOVÝ POUKAZ / BLACK LOTUS", title: <>Darujte něco<br />osobního.</>,
     text: "Dárkové poukazy na piercing v tištěné i digitální podobě. Od 1 000 Kč.",
-    button: "OBJEDNAT POUKAZ", href: "/gift-card",
+    button: "OBJEDNAT POUKAZ", href: "/darkovy-poukaz",
     alt: "Dárkové poukazy Black Lotus na piercing položené na mechu",
   },
   en: {

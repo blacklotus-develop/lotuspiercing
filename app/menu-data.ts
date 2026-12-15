@@ -1,5 +1,5 @@
 // Obsah hlavního menu (desktop i mobil) v obou jazycích.
-// Odkazy vedou přímo do sekcí existujících stránek (/cenik#ucho, /care#minors …).
+// Odkazy vedou přímo do sekcí existujících stránek (/cenik#ucho, /pece#minors …).
 
 export type MenuLang = "cs" | "en";
 export type MenuLink = { label: string; href: string; note?: string };
@@ -31,12 +31,12 @@ export const menu: Record<MenuLang, MenuContent> = {
       ],
       beforeTitle: "PŘED PIERCINGEM",
       before: [
-        { label: "Konzultace", href: "/care#consultation", note: "Nevíte, jaký piercing zvolit? Poradíme." },
-        { label: "Piercing pro nezletilé", href: "/care#minors", note: "Od 6 let lalůčky, od 13 let další typy." },
-        { label: "Šperky a materiály", href: "/journal/titan-vs-chirurgicka-ocel", note: "Implantátový titan ASTM F-136." },
+        { label: "Konzultace", href: "/pece#consultation", note: "Nevíte, jaký piercing zvolit? Poradíme." },
+        { label: "Piercing pro nezletilé", href: "/pece#minors", note: "Od 6 let lalůčky, od 13 let další typy." },
+        { label: "Šperky a materiály", href: "/clanky/titan-vs-chirurgicka-ocel", note: "Implantátový titan ASTM F-136." },
       ],
       all: "CELÝ CENÍK", showPrices: "ZOBRAZIT CENY",
-      gift: { label: "Dárkový poukaz", href: "/gift-card", note: "Od 1 000 Kč · tištěný i digitální" },
+      gift: { label: "Dárkový poukaz", href: "/darkovy-poukaz", note: "Od 1 000 Kč · tištěný i digitální" },
     },
     studio: {
       label: "STUDIO", href: "/studio", title: "STUDIO",
@@ -49,21 +49,21 @@ export const menu: Record<MenuLang, MenuContent> = {
       workTitle: "NAŠE PRÁCE · INSTAGRAM",
     },
     care: {
-      label: "PÉČE", href: "/care", title: "PÉČE A HOJENÍ",
+      label: "PÉČE", href: "/pece", title: "PÉČE A HOJENÍ",
       links: [
-        { label: "Péče o nový piercing", href: "/care#aftercare", note: "Pět zásad správné péče." },
-        { label: "Doba hojení", href: "/care#healing-time", note: "Jak dlouho se hojí jednotlivé typy." },
-        { label: "Průběh hojení", href: "/care#healing", note: "Co je normální a kdy přijít." },
-        { label: "Časté otázky", href: "/care#faq", note: "Odpovědi na nejčastější dotazy." },
+        { label: "Péče o nový piercing", href: "/pece#aftercare", note: "Pět zásad správné péče." },
+        { label: "Doba hojení", href: "/pece#healing-time", note: "Jak dlouho se hojí jednotlivé typy." },
+        { label: "Průběh hojení", href: "/pece#healing", note: "Co je normální a kdy přijít." },
+        { label: "Časté otázky", href: "/pece#faq", note: "Odpovědi na nejčastější dotazy." },
       ],
       articlesTitle: "ČLÁNKY",
       articles: [
-        { label: "Co je normální během hojení?", href: "/journal/co-je-normalni-pri-hojeni", tag: "HOJENÍ / 06 MIN", img: "/assets/journal-cover-co-je-normalni-pri-hojeni-480.webp" },
-        { label: "Kdy je správný čas vyměnit první šperk?", href: "/journal/vymena-prvniho-sperku", tag: "PÉČE / 06 MIN", img: "/assets/journal-cover-vymena-prvniho-sperku-480.webp" },
+        { label: "Co je normální během hojení?", href: "/clanky/co-je-normalni-pri-hojeni", tag: "HOJENÍ / 06 MIN", img: "/assets/journal-cover-co-je-normalni-pri-hojeni-480.webp" },
+        { label: "Kdy je správný čas vyměnit první šperk?", href: "/clanky/vymena-prvniho-sperku", tag: "PÉČE / 06 MIN", img: "/assets/journal-cover-vymena-prvniho-sperku-480.webp" },
       ],
-      allArticles: { label: "VŠECHNY ČLÁNKY", href: "/journal" },
+      allArticles: { label: "VŠECHNY ČLÁNKY", href: "/clanky" },
     },
-    contact: { label: "KONTAKT", href: "/contact" },
+    contact: { label: "KONTAKT", href: "/kontakt" },
     instagram: [
       { handle: "@lotus.piercing", href: IG_STUDIO, note: "Práce studia", avatar: "studio" },
       { handle: "@maky.piercing", href: IG_MAKY, note: "Práce Maky", avatar: "/assets/menu/maky.webp" },

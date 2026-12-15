@@ -136,7 +136,7 @@ export default function CarePage({ lang }: { lang: Lang }) {
           {t.consent.map(p => <p key={p}>{p}</p>)}
           <div className="cv-consent-actions">
             <a className="button button-dark" href="/documents/formular-pro-nezletile.pdf" download="formular-pro-nezletile.pdf">{t.download} <ArrowIcon /></a>
-            <a className="text-link" href={`${lang === "en" ? "/en" : ""}/journal/${lang === "en" ? "piercing-for-minors" : "piercing-u-nezletilych"}`}>{t.moreMinors} <ArrowIcon /></a>
+            <a className="text-link" href={lang === "en" ? "/en/journal/piercing-for-minors" : "/clanky/piercing-u-nezletilych"}>{t.moreMinors} <ArrowIcon /></a>
           </div>
         </div>
       </div>

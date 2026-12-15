@@ -12,7 +12,7 @@ type Summary = { tag: string; title: string; lead: string };
 type Data = Summary & { sections: readonly (readonly [string, string])[] };
 
 const copy = {
-  cs: { all: "VŠECHNY ČLÁNKY", toc: "OBSAH ČLÁNKU", ctaLabel: "KONZULTACE", ctaTitle: "Máte otázku ke svému piercingu?", ctaButton: "REZERVOVAT KONZULTACI", relatedLabel: "DALŠÍ ČLÁNKY", related: "Čtěte také", read: "ČÍST", base: "/journal" },
+  cs: { all: "VŠECHNY ČLÁNKY", toc: "OBSAH ČLÁNKU", ctaLabel: "KONZULTACE", ctaTitle: "Máte otázku ke svému piercingu?", ctaButton: "REZERVOVAT KONZULTACI", relatedLabel: "DALŠÍ ČLÁNKY", related: "Čtěte také", read: "ČÍST", base: "/clanky" },
   en: { all: "ALL ARTICLES", toc: "IN THIS ARTICLE", ctaLabel: "CONSULTATION", ctaTitle: "Have a question about your piercing?", ctaButton: "BOOK A CONSULTATION", relatedLabel: "MORE ARTICLES", related: "Read next", read: "READ", base: "/en/journal" },
 };
 

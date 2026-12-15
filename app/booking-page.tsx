@@ -22,8 +22,8 @@ const copy = {
     infoLabel: "02 / PŘED REZERVACÍ", infoTitle: "Dobré vědět.",
     info: [
       ["SLUŽBY A CENY", "Nejste si jistí vhodným typem piercingu? Prohlédněte si přehled služeb a ceny.", "SLUŽBY A CENY", "/cenik"],
-      ["NEZLETILÍ", "U nezletilých se podmínky liší podle věku a typu piercingu.", "PODMÍNKY PRO NEZLETILÉ", "/care#minors"],
-      ["PÉČE", "Jak se o piercing starat a co je během hojení normální.", "PÉČE O PIERCING", "/care"],
+      ["NEZLETILÍ", "U nezletilých se podmínky liší podle věku a typu piercingu.", "PODMÍNKY PRO NEZLETILÉ", "/pece#minors"],
+      ["PÉČE", "Jak se o piercing starat a co je během hojení normální.", "PÉČE O PIERCING", "/pece"],
     ],
     askLabel: "03 / MÁTE OTÁZKY?", askTitle: "Napište nebo zavolejte.", askText: "Pokud potřebujete poradit před rezervací, napište nám nebo zavolejte. Pro běžné objednání prosím využijte online rezervaci.",
     write: "NAPSAT", call: "ZAVOLAT", phone: "TELEFON",

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { OG_IMAGE, SITE_NAME } from "../../seo";
 
-import ArticleView from "../article-view";
-import { articles } from "../articles";
-import { articleMedia } from "../article-media";
-import { coverOf } from "../covers";
+import ArticleView from "../../journal/article-view";
+import { articles } from "../../journal/articles";
+import { articleMedia } from "../../journal/article-media";
+import { coverOf } from "../../journal/covers";
 
 export function generateStaticParams() { return Object.keys(articles).map(article => ({ article })); }
 
@@ -19,9 +19,9 @@ export async function generateMetadata({ params }: { params: Promise<{ article: 
     description: seo?.description ?? data.lead,
     keywords: seo ? [...seo.keywords] : undefined,
     alternates: {
-      canonical: `/journal/${article}`,
+      canonical: `/clanky/${article}`,
       languages: {
-        cs: `/journal/${article}`,
+        cs: `/clanky/${article}`,
         en: `/en/journal/${data.en}`,
       },
     },
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ article: 
       locale: "cs_CZ",
       title: data.title,
       description: seo?.description ?? data.lead,
-      url: `/journal/${article}`,
+      url: `/clanky/${article}`,
       siteName: SITE_NAME,
       images: (() => { const c = coverOf("cs", article); return c ? [{ url: c.src, width: c.size, height: c.size, alt: c.alt.cs }] : [OG_IMAGE]; })(),
     },

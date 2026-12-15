@@ -11,11 +11,11 @@ const copy = {
   cs: {
     eyebrow: "06 / KONTAKT", title: <>NAVŠTIVTE<br />BLACK LOTUS.</>,
     intro: "Termín si jednoduše rezervujete online. Vyberte si službu, piercera a čas, který vám vyhovuje. Pokud potřebujete poradit s výběrem piercingu nebo máte další otázky, rádi vám pomůžeme.",
-    minors: { label: "PIERCING PRO NEZLETILÉ", href: "/care#minors" },
+    minors: { label: "PIERCING PRO NEZLETILÉ", href: "/pece#minors" },
     addressLabel: "01 / ADRESA", city: "Praha 10 — Vršovice", building: "Červený dům, 1. vchod", map: "OTEVŘÍT MAPU",
     contactLabel: "02 / KONTAKT", contactTitle: "Ozvěte se.", contactText: "Rádi poradíme s výběrem piercingu nebo šperku. Pro objednání prosím využijte online rezervaci.",
     bookingLabel: "04 / REZERVACE", bookingTitle: "Rezervujte si termín.", bookingText: "Vyberte službu, piercera a volný termín online. Potvrzení rezervace vám přijde e‑mailem.", bookingButton: "REZERVOVAT TERMÍN",
-    giftLabel: "03 / DÁRKOVÝ POUKAZ", giftTitle: "Dárkový poukaz.", giftText: "Tištěný nebo digitální dárkový poukaz Black Lotus od 1 000 Kč.", giftButton: "OBJEDNAT DÁRKOVÝ POUKAZ", giftHref: "/gift-card",
+    giftLabel: "03 / DÁRKOVÝ POUKAZ", giftTitle: "Dárkový poukaz.", giftText: "Tištěný nebo digitální dárkový poukaz Black Lotus od 1 000 Kč.", giftButton: "OBJEDNAT DÁRKOVÝ POUKAZ", giftHref: "/darkovy-poukaz",
   },
   en: {
     eyebrow: "06 / CONTACT", title: <>VISIT<br />BLACK LOTUS.</>,

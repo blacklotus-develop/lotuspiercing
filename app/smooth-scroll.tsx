@@ -53,7 +53,7 @@ export default function SmoothScroll() {
     };
     document.addEventListener("click", onClick);
 
-    // Přímý odkaz s kotvou (např. /care#minors): po načtení stránky skočit na sekci okamžitě,
+    // Přímý odkaz s kotvou (např. /pece#minors): po načtení stránky skočit na sekci okamžitě,
     // ledaže už mezitím uživatel začal posouvat sám.
     let userMoved = false;
     const markMoved = () => { userMoved = true; };

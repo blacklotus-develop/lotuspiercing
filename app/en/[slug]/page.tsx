@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Link from "../../native-link";
 import { pageMetadata } from "../../seo";
 import { PageShell } from "../../site";
+import { csPath } from "../../routes";
 import StudioPage from "../../studio-page";
 import BookingPage from "../../booking-page";
 import CarePage from "../../care-page";
@@ -171,7 +172,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const page = seo[slug];
   if (!page) return {};
-  return pageMetadata({ lang: "en", cs: `/${slug}`, en: `/en/${slug}`, ...page });
+  return pageMetadata({ lang: "en", cs: `/${csPath(slug)}`, en: `/en/${slug}`, ...page });
 }
 
 export function generateStaticParams() { return [...Object.keys(pages), "piercing", "work"].map(slug => ({ slug })); }

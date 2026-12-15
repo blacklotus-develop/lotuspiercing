@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ article: 
     alternates: {
       canonical: `/en/journal/${article}`,
       languages: {
-        cs: `/journal/${data.cs}`,
+        cs: `/clanky/${data.cs}`,
         en: `/en/journal/${article}`,
       },
     },

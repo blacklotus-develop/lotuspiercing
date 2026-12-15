@@ -8,7 +8,7 @@ const copy = {
     label: "MATERIÁLY / BLACK LOTUS", title: <>Kvalita začíná<br />u materiálu.</>,
     text: "Pro prvotní piercing používáme implantátový titan ASTM F-136. Důležitý je pro nás nejen samotný materiál, ale také správná velikost, vhodný tvar a individuální výběr šperku.",
     spec: [["MATERIÁL", "Implantátový titan"], ["STANDARD", "ASTM F-136"]],
-    link: "VÍCE O MATERIÁLECH ŠPERKŮ", href: "/journal/titan-vs-chirurgicka-ocel",
+    link: "VÍCE O MATERIÁLECH ŠPERKŮ", href: "/clanky/titan-vs-chirurgicka-ocel",
     alt: "Model ucha se šperky z implantátového titanu ve vitríně Black Lotus",
   },
   en: {

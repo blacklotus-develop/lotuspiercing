@@ -25,7 +25,7 @@ export const articleMedia: Record<"cs" | "en", Record<string, Record<string, Sec
         caption: "Označené body představují orientační alternativní umístění podle aktuálních proporcí ucha. Konkrétní vhodnou pozici je vždy nutné posoudit individuálně.",
       },
       "Kdy je tedy vhodný čas?": {
-        link: { label: "PODMÍNKY PRO NEZLETILÉ", href: "/care#minors" },
+        link: { label: "PODMÍNKY PRO NEZLETILÉ", href: "/pece#minors" },
       },
     },
   },

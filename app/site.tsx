@@ -3,6 +3,7 @@ import MainNav from "./main-nav";
 import { CookieSettingsButton } from "./cookie-banner";
 import ArrowIcon from "./arrow-icon";
 import Link from "./native-link";
+import { csPath } from "./routes";
 
 export type Lang = "cs" | "en";
 
@@ -13,7 +14,7 @@ const nav = {
 
 const pathFor = (lang: Lang, slug = "") => {
   if (lang === "en") return slug ? `/en/${slug}` : "/en";
-  return slug ? `/${slug}` : "/";
+  return slug ? `/${csPath(slug)}` : "/";
 };
 
 export function Header({ lang = "cs", slug = "", switchSlug }: { lang?: Lang; slug?: string; switchSlug?: string }) {

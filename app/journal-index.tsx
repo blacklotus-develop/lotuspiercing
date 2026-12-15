@@ -107,7 +107,7 @@ export default function JournalIndex({ lang }: { lang: Language }) {
 
         {filtered.length > 0 ? (
           <div className="jl-grid">
-            {filtered.map((article) => <Link className="jcard" href={lang === "cs" ? `/journal/${article.slug}` : `/en/journal/${article.slug}`} key={article.slug}>
+            {filtered.map((article) => <Link className="jcard" href={lang === "cs" ? `/clanky/${article.slug}` : `/en/journal/${article.slug}`} key={article.slug}>
               <CoverImage lang={lang} slug={article.slug} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 420px" />
               <span>{article.number} / {article.label}</span>
               <h2>{article.title}</h2>

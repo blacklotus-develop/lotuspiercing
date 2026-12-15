@@ -10,9 +10,9 @@ const links = [
   ["Hlavní stránka", "HOME", "/"],
   ["Ceník", "PRICES", "/cenik"],
   ["Studio", "STUDIO", "/studio"],
-  ["Péče o piercing", "AFTERCARE", "/care"],
-  ["Články", "JOURNAL", "/journal"],
-  ["Kontakt", "CONTACT", "/contact"],
+  ["Péče o piercing", "AFTERCARE", "/pece"],
+  ["Články", "JOURNAL", "/clanky"],
+  ["Kontakt", "CONTACT", "/kontakt"],
   ["English version", "ENGLISH", "/en"],
 ];
 
@@ -31,7 +31,7 @@ export default function NotFound() {
       <p>REZERVACE / BOOKING</p>
       <h2>Hledáte volný termín?</h2>
       <p className="st-cta-text">Rezervujte si termín online. Book your appointment online.</p>
-      <Link href="/booking" className="button button-light">REZERVOVAT TERMÍN <ArrowIcon /></Link>
+      <Link href="/rezervace" className="button button-light">REZERVOVAT TERMÍN <ArrowIcon /></Link>
     </section>
   </PageShell>;
 }
