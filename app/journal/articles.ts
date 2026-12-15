@@ -2,7 +2,7 @@
 // V textu: prázdný řádek (\n\n) = nový odstavec, [text](/adresa) = odkaz. related = blok „Čtěte také“.
 export const articles = {
   "vymena-prvniho-sperku": {
-    en: "changing-initial-jewelry", tag: "PÉČE / 06 MIN", title: "Kdy je správný čas vyměnit první šperk?",
+    en: "changing-initial-jewelry", tag: "PÉČE / 06 MIN", title: "Kdy je správný čas vyměnit první šperk?", seoTitle: "Kdy vyměnit první šperk v piercingu | Black Lotus",
     lead: "O výměně nerozhoduje jen počet týdnů. Důležitý je typ piercingu, stav tkáně a to, zda původní otok skutečně ustoupil.",
     related: ["co-je-normalni-pri-hojeni", "titan-vs-chirurgicka-ocel", "proc-neni-kazdy-piercing-pro-kazdeho"],
     sections: [
@@ -14,7 +14,7 @@ export const articles = {
     ],
   },
   "titan-vs-chirurgicka-ocel": {
-    en: "titanium-vs-surgical-steel", tag: "MATERIÁLY / 09 MIN", title: "Titan vs. chirurgická ocel: jaký materiál zvolit pro piercing?",
+    en: "titanium-vs-surgical-steel", tag: "MATERIÁLY / 09 MIN", title: "Titan vs. chirurgická ocel: jaký materiál zvolit pro piercing?", seoTitle: "Titan vs. chirurgická ocel pro piercing | Black Lotus",
     lead: "Nápis „titan“ nebo „chirurgická ocel“ sám o sobě nestačí. U šperku do piercingu rozhoduje přesná jakost materiálu, povrch, konstrukce i rozměr.",
     related: ["vymena-prvniho-sperku", "prvni-piercing-krok-za-krokem", "proc-neni-kazdy-piercing-pro-kazdeho"],
     seo: {
@@ -37,7 +37,7 @@ export const articles = {
     ],
   },
   "prvni-piercing-krok-za-krokem": {
-    en: "first-piercing-step-by-step", tag: "PRŮVODCE / 08 MIN", title: "První piercing krok za krokem",
+    en: "first-piercing-step-by-step", tag: "PRŮVODCE / 08 MIN", title: "První piercing krok za krokem", seoTitle: "První piercing krok za krokem | Black Lotus Praha",
     lead: "Od výběru umístění po instrukce k hojení. Podívejte se, co vás ve studiu čeká a proč žádný krok nepřeskakujeme.",
     related: ["proc-neni-kazdy-piercing-pro-kazdeho", "titan-vs-chirurgicka-ocel", "co-je-normalni-pri-hojeni"],
     sections: [
@@ -50,7 +50,7 @@ export const articles = {
     ],
   },
   "co-je-normalni-pri-hojeni": {
-    en: "normal-during-healing", tag: "HOJENÍ / 06 MIN", title: "Co je normální během hojení?",
+    en: "normal-during-healing", tag: "HOJENÍ / 06 MIN", title: "Co je normální během hojení?", seoTitle: "Hojení piercingu: co je normální | Black Lotus",
     lead: "Mírná citlivost, otok nebo zaschlá tkáňová tekutina mohou být součástí hojení. Důležité je sledovat vývoj, ne jediný okamžik.",
     related: ["vymena-prvniho-sperku", "prvni-piercing-krok-za-krokem", "proc-neni-kazdy-piercing-pro-kazdeho"],
     sections: [
@@ -64,7 +64,7 @@ export const articles = {
     ],
   },
   "piercing-u-nezletilych": {
-    en: "piercing-for-minors", tag: "NEZLETILÍ / 08 MIN", title: "Piercing u dětí a dospívajících: kdy je správný čas?",
+    en: "piercing-for-minors", tag: "NEZLETILÍ / 08 MIN", title: "Piercing u dětí a dospívajících: kdy je správný čas?", seoTitle: "Piercing u dětí a nezletilých: od kolika let | Black Lotus",
     lead: "Samotný věk nestačí. Důležité je, zda dítě piercing skutečně chce, rozumí hojení a dokáže se o čerstvý vpich dlouhodobě starat.",
     related: ["prvni-piercing-krok-za-krokem", "co-je-normalni-pri-hojeni", "titan-vs-chirurgicka-ocel"],
     seo: {
@@ -88,7 +88,7 @@ export const articles = {
     ],
   },
   "proc-neni-kazdy-piercing-pro-kazdeho": {
-    en: "anatomy-and-piercing", tag: "ANATOMIE / 07 MIN", title: "Proč není každý piercing pro každého",
+    en: "anatomy-and-piercing", tag: "ANATOMIE / 07 MIN", title: "Proč není každý piercing pro každého", seoTitle: "Proč není každý piercing pro každého | Black Lotus",
     lead: "Správné umístění není jen estetické rozhodnutí. Tvar tkáně, prostor a úhel ovlivňují stabilitu i hojení.",
     related: ["prvni-piercing-krok-za-krokem", "vymena-prvniho-sperku", "titan-vs-chirurgicka-ocel"],
     sections: [

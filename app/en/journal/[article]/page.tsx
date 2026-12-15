@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ article: 
   if (!data) return {};
   const seo = "seo" in data ? data.seo : undefined;
   return {
-    title: `${data.title} | Black Lotus Piercing Prague`,
+    title: data.seoTitle, // krátký titulek pro Google (do ~60 znaků)
     description: seo?.description ?? data.lead,
     keywords: seo ? [...seo.keywords] : undefined,
     alternates: {

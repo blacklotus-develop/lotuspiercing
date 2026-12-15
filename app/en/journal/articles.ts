@@ -2,7 +2,7 @@
 // In text: blank line (\n\n) = new paragraph, [text](/url) = link. related = "Read next" block.
 export const articles = {
   "changing-initial-jewelry": {
-    cs: "vymena-prvniho-sperku", tag: "CARE / 06 MIN", title: "When is the right time to change the initial jewelry?",
+    cs: "vymena-prvniho-sperku", tag: "CARE / 06 MIN", title: "When is the right time to change the initial jewelry?", seoTitle: "When to Change Your First Piercing Jewellery | Black Lotus",
     lead: "The number of weeks is not the only factor. Piercing type, tissue condition and whether the initial swelling has fully settled all matter.",
     related: ["normal-during-healing", "titanium-vs-surgical-steel", "anatomy-and-piercing"],
     sections: [
@@ -14,7 +14,7 @@ export const articles = {
     ],
   },
   "titanium-vs-surgical-steel": {
-    cs: "titan-vs-chirurgicka-ocel", tag: "MATERIALS / 09 MIN", title: "Titanium vs. surgical steel: which material should you choose for a piercing?",
+    cs: "titan-vs-chirurgicka-ocel", tag: "MATERIALS / 09 MIN", title: "Titanium vs. surgical steel: which material should you choose for a piercing?", seoTitle: "Titanium vs. Surgical Steel for Piercings | Black Lotus",
     lead: "The words “titanium” or “surgical steel” are not enough. Piercing jewelry should be assessed by its exact grade, finish, construction and fit.",
     related: ["changing-initial-jewelry", "first-piercing-step-by-step", "anatomy-and-piercing"],
     seo: {
@@ -37,7 +37,7 @@ export const articles = {
     ],
   },
   "first-piercing-step-by-step": {
-    cs: "prvni-piercing-krok-za-krokem", tag: "GUIDE / 08 MIN", title: "Your first piercing, step by step",
+    cs: "prvni-piercing-krok-za-krokem", tag: "GUIDE / 08 MIN", title: "Your first piercing, step by step", seoTitle: "Your First Piercing, Step by Step | Black Lotus Prague",
     lead: "From placement to healing instructions. Here is what happens in the studio and why we do not skip any step.",
     related: ["anatomy-and-piercing", "titanium-vs-surgical-steel", "normal-during-healing"],
     sections: [
@@ -50,7 +50,7 @@ export const articles = {
     ],
   },
   "normal-during-healing": {
-    cs: "co-je-normalni-pri-hojeni", tag: "HEALING / 06 MIN", title: "What is normal during healing?",
+    cs: "co-je-normalni-pri-hojeni", tag: "HEALING / 06 MIN", title: "What is normal during healing?", seoTitle: "Piercing Healing: What Is Normal | Black Lotus",
     lead: "Mild tenderness, swelling or dried lymph can be part of healing. Watch how symptoms develop rather than judging one moment.",
     related: ["changing-initial-jewelry", "first-piercing-step-by-step", "anatomy-and-piercing"],
     sections: [
@@ -64,7 +64,7 @@ export const articles = {
     ],
   },
   "piercing-for-minors": {
-    cs: "piercing-u-nezletilych", tag: "MINORS / 08 MIN", title: "Piercing for children and teenagers: when is the right time?",
+    cs: "piercing-u-nezletilych", tag: "MINORS / 08 MIN", title: "Piercing for children and teenagers: when is the right time?", seoTitle: "Piercing for Minors: How Old Is Old Enough | Black Lotus",
     lead: "Age alone is not enough. A young person should genuinely want the piercing, understand the healing process and be able to care for it consistently.",
     related: ["first-piercing-step-by-step", "normal-during-healing", "titanium-vs-surgical-steel"],
     seo: {
@@ -88,7 +88,7 @@ export const articles = {
     ],
   },
   "anatomy-and-piercing": {
-    cs: "proc-neni-kazdy-piercing-pro-kazdeho", tag: "ANATOMY / 07 MIN", title: "Why not every piercing suits everyone",
+    cs: "proc-neni-kazdy-piercing-pro-kazdeho", tag: "ANATOMY / 07 MIN", title: "Why not every piercing suits everyone", seoTitle: "Why Not Every Piercing Suits Everyone | Black Lotus",
     lead: "Good placement is more than an aesthetic choice. Tissue shape, space and angle affect stability and healing.",
     related: ["first-piercing-step-by-step", "changing-initial-jewelry", "titanium-vs-surgical-steel"],
     sections: [
