@@ -147,24 +147,24 @@ const seo: Record<string, { title: string; description: string }> = {
     description: "Jak pečovat o nový piercing, jak dlouho se hojí ucho, nos, septum či pupík a co je při hojení normální. Pravidla pro nezletilé a časté otázky.",
   },
   journal: {
-    title: "Články o piercingu | Black Lotus Piercing Praha",
-    description: "Praktické články o piercingu bez mýtů: materiály šperků, hojení, výměna prvního šperku a co čekat při první návštěvě.",
+    title: "Články o piercingu – hojení, šperky, péče | Black Lotus",
+    description: "Praktické články o piercingu bez mýtů: titan vs. ocel, co je normální při hojení, výměna prvního šperku, piercing u nezletilých a první návštěva.",
   },
   contact: {
-    title: "Kontakt | Black Lotus Piercing Praha",
-    description: "Petrohradská 388/22, Praha 10 – Vršovice. Telefon +420 777 547 240, e-mail piercingprague@gmail.com. Rezervace termínu online.",
+    title: "Kontakt – piercingové studio v Praze | Black Lotus",
+    description: "Petrohradská 388/22, Praha. Tramvaj Nádraží Vršovice 5 minut pěšky. Telefon +420 777 547 240, e-mail, Instagram a online rezervace termínu.",
   },
   booking: {
-    title: "Rezervace termínu | Black Lotus Piercing Praha",
-    description: "Rezervujte si termín piercingu online. Vyberte službu, piercera a čas, který vám vyhovuje.",
+    title: "Rezervace piercingu online | Black Lotus Piercing Praha",
+    description: "Rezervujte si termín piercingu online. Vyberte si Alexe, Maky nebo kohokoliv z nás a čas, který vám vyhovuje. Konzultace je součástí aplikace.",
   },
   cookies: {
     title: "Zásady cookies | Black Lotus Piercing Praha",
     description: "Jaké soubory cookies používá web Black Lotus Piercing, k čemu slouží a jak změnit svůj souhlas.",
   },
   "gift-card": {
-    title: "Dárkový poukaz na piercing | Black Lotus Piercing Praha",
-    description: "Darujte piercing nebo šperk. Dárkový poukaz Black Lotus od 1 000 Kč v digitální nebo tištěné podobě.",
+    title: "Dárkový poukaz na piercing Praha | Black Lotus",
+    description: "Darujte piercing nebo šperk. Dárkový poukaz Black Lotus od 1 000 Kč, tištěný nebo digitální, s platností 3 měsíce. Objednávka v e-shopu.",
   },
 };
 

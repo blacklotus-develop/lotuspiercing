@@ -147,24 +147,24 @@ const seo: Record<string, { title: string; description: string }> = {
     description: "How to care for a new piercing, how long ear, nose, septum or belly piercings take to heal and what is normal. Rules for minors and FAQ.",
   },
   journal: {
-    title: "Piercing journal | Black Lotus Piercing Prague",
-    description: "Practical, myth-free articles about piercing: jewelry materials, healing, changing your first jewelry and what to expect at your first visit.",
+    title: "Piercing Journal – Healing, Jewellery, Care | Black Lotus",
+    description: "Practical, myth-free articles about piercing: titanium vs. steel, what is normal during healing, changing your first jewellery and piercing for minors.",
   },
   contact: {
-    title: "Contact | Black Lotus Piercing Prague",
-    description: "Petrohradská 388/22, Prague 10 – Vršovice. Phone +420 777 547 240, email piercingprague@gmail.com. Book your appointment online.",
+    title: "Contact – Piercing Studio in Prague | Black Lotus",
+    description: "Petrohradská 388/22, Prague. 5 minutes on foot from the Nádraží Vršovice tram stop. Phone +420 777 547 240, email, Instagram and online booking.",
   },
   booking: {
-    title: "Book an appointment | Black Lotus Piercing Prague",
-    description: "Book your piercing online. Choose the service, your piercer and a time that suits you.",
+    title: "Book a Piercing Online | Black Lotus Piercing Prague",
+    description: "Book your piercing online. Choose Alex, Maky or whoever is free, and a time that suits you. A consultation is part of every piercing.",
   },
   cookies: {
     title: "Cookie policy | Black Lotus Piercing Prague",
     description: "Which cookies the Black Lotus Piercing website uses, what they are for and how to change your consent.",
   },
   "gift-card": {
-    title: "Piercing gift card | Black Lotus Piercing Prague",
-    description: "Give a piercing or jewelry. Black Lotus gift cards from 1,000 CZK, digital or printed.",
+    title: "Piercing Gift Card Prague | Black Lotus",
+    description: "Give a piercing or jewellery. Black Lotus gift cards from CZK 1,000, printed or digital, valid for 3 months. Order online in our e-shop.",
   },
 };
 

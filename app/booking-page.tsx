@@ -29,7 +29,7 @@ const copy = {
     write: "NAPSAT", call: "ZAVOLAT", phone: "TELEFON",
   },
   en: {
-    eyebrow: "07 / BOOKING", title: "BOOKING", intro: "Your appointment. Your choice.",
+    eyebrow: "07 / BOOKING", title: "BOOK YOUR APPOINTMENT.", intro: "Your appointment. Your choice.",
     label: "01 / ONLINE BOOKING", heading: "Who would you like to see?", headText: "The booking window opens right on this page. Your booking confirmation will arrive by email.",
     cards: [
       { key: "general", img: "/assets/studio-intro-reception.webp", alt: "Black Lotus studio reception", role: "NEXT AVAILABLE TIME", name: "Any of us", text: "Choose a service and time — we will assign a piercer based on availability.", button: "BOOK APPOINTMENT", dark: true },
