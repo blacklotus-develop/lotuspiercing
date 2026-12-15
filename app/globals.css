@@ -1680,3 +1680,20 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
 @media(max-width:600px){.ct-map{aspect-ratio:1}}
 .page-not-found .st-cta{margin-top:var(--space-section)}
 @media(max-width:600px){.nf .ct-row>b{display:inline-flex;grid-column:1/-1;justify-self:start;margin-top:4px}}
+/* STUDIO / PIERCEŘI na telefonu: vodorovný pás karet jako na hlavní stránce (listuje se prstem do strany). */
+@media(max-width:600px){
+  .st-team-grid{
+    grid-template-columns:repeat(2,75%);column-gap:12px;row-gap:0;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);scroll-padding-inline:14px
+  }
+  .st-team-grid::-webkit-scrollbar{display:none}
+  .st-piercer:first-child{scroll-snap-align:start}
+  .st-piercer:last-child{scroll-snap-align:end}
+  .st-piercer>span{margin-top:20px}
+  .st-piercer h3{font-size:30px}
+  .st-piercer p{margin-top:12px;font-size:15px;line-height:24px}
+  .st-piercer .button{margin-top:auto;width:100%;justify-content:space-between}
+  .st-piercer p+.button{margin-top:24px}
+  .st-piercer p{margin-bottom:auto}
+}
