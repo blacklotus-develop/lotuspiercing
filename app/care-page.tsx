@@ -4,6 +4,7 @@ import { useState } from "react";
 import Script from "next/script";
 import ArrowIcon from "./arrow-icon";
 import { Footer, Header, type Lang } from "./site";
+import StudioTabs from "./studio-tabs";
 
 const copy = {
   cs: {
@@ -75,31 +76,83 @@ const copy = {
 const ids = ["aftercare", "healing-time", "healing", "minors", "faq"];
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
+// Rozvržení podle schématu (stejná pravidla jako Ceník a Studio):
+// hlavička → lepicí záložky → 01 péče → 02 doba hojení → 03 průběh (tmavý pás) → 04 nezletilí → 05 FAQ → tmavý pás konzultace.
 export default function CarePage({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  return <main className="page page-care care-guide">
+  const head = (label: string, title: string, intro: React.ReactNode) => (
+    <div className="st-head"><div><p className="st-label">{label}</p><h2>{title}</h2></div><div className="cv-head-intro">{intro}</div></div>
+  );
+  return <main className="page page-care care-v2">
     <Header lang={lang} slug="care" />
-    <section className="care-guide-hero frame">
-      <div className="care-guide-hero-copy"><p className="eyebrow">{t.eyebrow}</p><h1>{t.title}</h1><p>{t.intro}</p></div>
-      <nav className="studio-v3-nav" aria-label={t.onPage}><span>{t.onPage}</span>{t.nav.map((label, i) => <a href={`#${ids[i]}`} key={ids[i]}><b>{number(i)}</b><em>{label}</em></a>)}</nav>
+    <section className="page-hero frame">
+      <p className="eyebrow">{t.eyebrow}</p>
+      <h1>{t.title}</h1>
+      <p className="page-intro">{t.intro}</p>
     </section>
 
-    <section id="aftercare" className="care-guide-section frame">
-      <p className="care-guide-index">{t.careLabel}</p><div className="care-guide-opening"><div><h2>{t.careTitle}</h2><p>{t.careIntro}</p></div><img src="/assets/care-ear-jewelry.webp" alt={t.image1} loading="lazy" width="1080" height="1440" /></div>
-      <h3>{t.cleaningTitle}</h3><div className="care-guide-steps">{t.steps.map(([title, body], i) => <article key={title}><span>{number(i)}</span><h4>{title}</h4><p>{body}</p></article>)}</div>
-      <h3>{t.principlesTitle}</h3><div className="care-guide-principles">{t.principles.map(([title, body], i) => <article key={title}><span>{number(i)}</span><h4>{title}</h4><p>{body}</p></article>)}</div>
+    <StudioTabs label={t.onPage} items={t.nav.map((label, i) => [label, ids[i]])} />
+
+    <section id="aftercare" className="st-section frame">
+      {head(t.careLabel, t.careTitle, <p>{t.careIntro}</p>)}
+      <h3 className="cv-subtitle">{t.cleaningTitle}</h3>
+      <div className="cv-steps">{t.steps.map(([title, body], i) => <article key={title}><span>{number(i)}</span><h4>{title}</h4><p>{body}</p></article>)}</div>
+      <div className="cv-split">
+        <img src="/assets/care-ear-jewelry.webp" alt={t.image1} loading="lazy" width="1080" height="1440" />
+        <ol className="cv-list">{t.principles.map(([title, body], i) => <li key={title}><span>{number(i)}</span><div><h4>{title}</h4><p>{body}</p></div></li>)}</ol>
+      </div>
     </section>
 
-    <section id="healing-time" className="care-guide-section frame"><p className="care-guide-index">{t.durationLabel}</p><h2>{t.durationTitle}</h2><div className="care-guide-duration-intro">{t.durationIntro.map(p => <p key={p}>{p}</p>)}</div><div className="care-guide-duration-layout"><div><div className="care-guide-duration-table">{t.durations.map(([category, rows]) => <div key={category}><h3>{category}</h3>{rows.map(([name, time]) => <div className="care-guide-duration-row" key={name}><span>{name}</span><span>{time}</span></div>)}</div>)}</div><aside className="care-guide-note"><h3>{t.noteTitle}</h3>{t.durationNote.map(p => <p key={p}>{p}</p>)}</aside></div><img src="/assets/care-ear-cartilage.webp" alt={t.image2} loading="lazy" width="1080" height="1316" /></div></section>
+    <section id="healing-time" className="st-section frame">
+      {head(t.durationLabel, t.durationTitle, t.durationIntro.map(p => <p key={p}>{p}</p>))}
+      <div className="cv-duration">
+        <div className="cv-duration-table">{t.durations.map(([category, rows]) => <div key={category}><h3>{category}</h3>{rows.map(([name, time]) => <div className="cv-duration-row" key={name}><span>{name}</span><span>{time}</span></div>)}</div>)}</div>
+        <aside>
+          <img src="/assets/care-ear-cartilage.webp" alt={t.image2} loading="lazy" width="1080" height="1316" />
+          <div className="cv-note"><h3>{t.noteTitle}</h3>{t.durationNote.map(p => <p key={p}>{p}</p>)}</div>
+        </aside>
+      </div>
+    </section>
 
-    <section id="healing" className="care-guide-section care-guide-dark"><div className="frame"><p className="care-guide-index">{t.progressLabel}</p><h2>{t.progressTitle}</h2><p className="care-guide-dark-intro">{t.progressIntro}</p><div className="care-guide-healing-grid"><div><h3>{t.normalTitle}</h3><div className="care-guide-normal-list">{t.normal.map(([title, body]) => <p key={title}><strong>{title}</strong>{body}</p>)}</div></div><div><h3>{t.piercerTitle}</h3>{t.piercerText.map(p => <p key={p}>{p}</p>)}</div><div><h3>{t.doctorTitle}</h3><p>{t.doctorIntro}</p><ul>{t.doctorSigns.map(s => <li key={s}>{s}</li>)}</ul><p>{t.doctorText}</p></div></div><aside className="care-guide-dark-note"><strong>{t.noteTitle}</strong><p>{t.progressNote}</p></aside></div></section>
+    <section id="healing" className="st-section cv-dark">
+      <div className="frame">
+        {head(t.progressLabel, t.progressTitle, <p>{t.progressIntro}</p>)}
+        <div className="cv-healing">
+          <div><h3>{t.normalTitle}</h3><ul>{t.normal.map(([title, body]) => <li key={title}><strong>{title}</strong> {body}</li>)}</ul></div>
+          <div><h3>{t.piercerTitle}</h3>{t.piercerText.map(p => <p key={p}>{p}</p>)}</div>
+          <div><h3>{t.doctorTitle}</h3><p>{t.doctorIntro}</p><ul>{t.doctorSigns.map(sign => <li key={sign}>{sign}</li>)}</ul><p>{t.doctorText}</p></div>
+        </div>
+        <aside className="cv-dark-note"><strong>{t.noteTitle}</strong><p>{t.progressNote}</p></aside>
+      </div>
+    </section>
 
-    <section id="minors" className="care-guide-section frame"><p className="care-guide-index">{t.minorsLabel}</p><h2>{t.minorsTitle}</h2><p className="care-guide-lead">{t.minorsIntro}</p><div className="care-guide-ages">{t.ages.map(([age, title, first, second]) => <article key={age}><span>{age}</span><div><h3>{title}</h3><p>{first}</p><p>{second}</p></div></article>)}</div><div className="care-guide-consent"><h3>{t.consentTitle}</h3><div>{t.consent.map(p => <p key={p}>{p}</p>)}<a className="button button-dark" href="/documents/formular-pro-nezletile.pdf" download="formular-pro-nezletile.pdf">{t.download} <ArrowIcon /></a><a className="text-link" href={`${lang === "en" ? "/en" : ""}/journal/${lang === "en" ? "piercing-for-minors" : "piercing-u-nezletilych"}`}>{t.moreMinors} <ArrowIcon /></a></div></div></section>
+    <section id="minors" className="st-section frame">
+      {head(t.minorsLabel, t.minorsTitle, <p>{t.minorsIntro}</p>)}
+      <div className="cv-ages">{t.ages.map(([age, title, first, second]) => <article key={age}><span>{age}</span><h3>{title}</h3><p>{first}</p><p>{second}</p></article>)}</div>
+      <div className="cv-consent">
+        <h3>{t.consentTitle}</h3>
+        <div>
+          {t.consent.map(p => <p key={p}>{p}</p>)}
+          <div className="cv-consent-actions">
+            <a className="button button-dark" href="/documents/formular-pro-nezletile.pdf" download="formular-pro-nezletile.pdf">{t.download} <ArrowIcon /></a>
+            <a className="text-link" href={`${lang === "en" ? "/en" : ""}/journal/${lang === "en" ? "piercing-for-minors" : "piercing-u-nezletilych"}`}>{t.moreMinors} <ArrowIcon /></a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <section id="faq" className="care-guide-section frame"><p className="care-guide-index">{t.faqLabel}</p><h2>{t.faqTitle}</h2><div className="care-guide-faq">{t.faq.map(([question, ...answers], i) => <div className={`care-guide-faq-item ${openFaq === i ? "is-open" : ""}`} key={question}><h3><button type="button" aria-expanded={openFaq === i} aria-controls={`care-answer-${i}`} onClick={() => setOpenFaq(openFaq === i ? null : i)}><span className="care-guide-faq-number">{number(i)}</span><span>{question}</span><span className="care-guide-faq-toggle" aria-hidden="true">{openFaq === i ? "−" : "+"}</span></button></h3><div id={`care-answer-${i}`} className="care-guide-faq-answer" aria-hidden={openFaq !== i}><div>{answers.map(p => <p key={p}>{p}</p>)}</div></div></div>)}</div></section>
+    <section id="faq" className="st-section cv-faq frame">
+      <div className="cv-faq-head"><p className="st-label">{t.faqLabel}</p><h2>{t.faqTitle}</h2></div>
+      <div className="care-guide-faq">{t.faq.map(([question, ...answers], i) => <div className={`care-guide-faq-item ${openFaq === i ? "is-open" : ""}`} key={question}><h3><button type="button" aria-expanded={openFaq === i} aria-controls={`care-answer-${i}`} onClick={() => setOpenFaq(openFaq === i ? null : i)}><span className="care-guide-faq-number">{number(i)}</span><span>{question}</span><span className="care-guide-faq-toggle" aria-hidden="true">{openFaq === i ? "−" : "+"}</span></button></h3><div id={`care-answer-${i}`} className="care-guide-faq-answer" aria-hidden={openFaq !== i}><div>{answers.map(p => <p key={p}>{p}</p>)}</div></div></div>)}</div>
+    </section>
 
-    <section id="consultation" className="care-guide-section frame care-guide-consult"><p className="care-guide-index">{t.consultLabel}</p><h2>{t.consultTitle}</h2><p>{t.consultText}</p><a href="https://n571820.alteg.io/" data-url="https://n571820.alteg.io/" className="button button-dark ms_booking">{t.consultButton} <ArrowIcon /></a></section>
+    <section id="consultation" className="booking-band frame st-cta">
+      <p>{t.consultLabel}</p>
+      <h2>{t.consultTitle}</h2>
+      <p className="st-cta-text">{t.consultText}</p>
+      <a href="https://n571820.alteg.io/" data-url="https://n571820.alteg.io/" className="button button-light ms_booking">{t.consultButton} <ArrowIcon /></a>
+    </section>
     <Footer lang={lang} />
     <Script src="https://w571820.alteg.io/widgetJS" strategy="afterInteractive" />
   </main>;

@@ -1240,7 +1240,7 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
 .mobile-acc-foot:empty{display:none}
 
 /* ===== STUDIO v4: rozvržení podle schématu (stejná pravidla jako Ceník) ===== */
-.studio-v4{--st-sticky:146px}
+.studio-v4,.care-v2{--st-sticky:146px}
 .st-label{display:flex;align-items:center;gap:16px;margin:0;font-size:11px;letter-spacing:.12em;color:var(--muted)}
 .st-label::after{content:"";width:40px;height:1px;background:currentColor}
 .st-section h2{margin:24px 0 0;font-size:var(--type-section);line-height:1;font-weight:400;letter-spacing:-.04em}
@@ -1251,7 +1251,8 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
 
 /* záložky sekcí */
 .st-tabs{position:sticky;top:74px;z-index:5;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(244,244,241,.96);backdrop-filter:blur(12px)}
-.st-tabs>div{display:flex;gap:8px;padding:16px 0}
+.st-tabs>div{display:flex;gap:8px;padding:16px 0;overflow-x:auto;scrollbar-width:none}
+.st-tabs>div::-webkit-scrollbar{display:none}
 .st-tabs a{display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 16px;border:1px solid var(--line);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
 .st-tabs a span{opacity:.55}
 .st-tabs a:hover,.st-tabs a.is-active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -1312,19 +1313,19 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
 .st-visit-grid li p{margin:8px 0 0;font-size:15px;line-height:24px;color:var(--muted)}
 
 /* závěr: stejný tmavý pás jako na Ceníku */
-.studio-v4 .st-cta{margin-top:var(--space-section)}
-.studio-v4 .st-cta h2{color:white}
-.studio-v4 .st-cta>p.st-cta-text{display:block;margin:20px 0 0;max-width:560px;font-size:17px;line-height:26px;letter-spacing:0;color:rgba(255,255,255,.7)}
-.studio-v4 .st-cta>p.st-cta-text::after{content:none}
+.st-cta{margin-top:var(--space-section)}
+.st-cta h2{color:white}
+.st-cta>p.st-cta-text{display:block;margin:20px 0 0;max-width:560px;font-size:17px;line-height:26px;letter-spacing:0;color:rgba(255,255,255,.7)}
+.st-cta>p.st-cta-text::after{content:none}
 
 @media(min-width:901px){
-  .studio-v4 .st-cta{padding:64px}
-  .studio-v4 .st-cta>p:first-child{display:flex;align-items:center;gap:16px;margin:0;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.6)}
-  .studio-v4 .st-cta>p:first-child::after{content:"";width:40px;height:1px;background:currentColor}
-  .studio-v4 .st-cta .button{position:absolute;top:auto;bottom:64px;right:64px;width:calc((100% - 128px - 11*24px)/3 + 72px)}
+  .st-cta.booking-band{padding:64px}
+  .st-cta>p:first-child{display:flex;align-items:center;gap:16px;margin:0;font-size:11px;letter-spacing:.12em;color:rgba(255,255,255,.6)}
+  .st-cta>p:first-child::after{content:"";width:40px;height:1px;background:currentColor}
+  .st-cta.booking-band .button{position:absolute;top:auto;bottom:64px;right:64px;width:calc((100% - 128px - 11*24px)/3 + 72px)}
 }
 @media(max-width:900px){
-  .studio-v4{--st-sticky:138px}
+  .studio-v4,.care-v2{--st-sticky:138px}
   .st-head{display:block}
   .st-head>p{margin-top:20px}
   .st-story{display:block}
@@ -1337,11 +1338,9 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
   .st-step-copy p{margin-top:-4px;max-width:none}
   .st-visit-grid{display:block}
   .st-visit-grid img{position:static;aspect-ratio:3/2;margin-bottom:32px}
-  .st-tabs>div{overflow-x:auto;scrollbar-width:none}
-  .st-tabs>div::-webkit-scrollbar{display:none}
 }
 @media(max-width:600px){
-  .studio-v4{--st-sticky:128px}
+  .studio-v4,.care-v2{--st-sticky:128px}
   .st-tabs{top:64px}
   .st-tabs>div{width:100%;padding:12px 14px}
   .st-photo{padding-top:40px}
@@ -1358,3 +1357,100 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
   .st-piercer .button{margin-top:28px}
   .st-visit-grid h3{font-size:20px;line-height:26px}
 }
+
+/* ===== PÉČE v2: rozvržení podle schématu (sdílí st-* pravidla se Studiem) ===== */
+.st-head>.cv-head-intro{grid-column:9/span 4}
+.cv-head-intro p{margin:0;font-size:17px;line-height:26px;color:var(--muted)}
+.cv-head-intro p+p{margin-top:12px}
+.care-v2 h4{margin:0;font-size:24px;line-height:30px;font-weight:400;letter-spacing:-.02em}
+
+/* 01 péče */
+.cv-subtitle{margin:0 0 24px;font-size:28px;line-height:34px;font-weight:400;letter-spacing:-.02em}
+.cv-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cv-steps article{padding:32px;background:#ebebe7}
+.cv-steps span,.cv-list li>span{font-size:11px;letter-spacing:.12em;color:var(--muted)}
+.cv-steps h4{margin-top:40px}
+.cv-steps p{margin:12px 0 0;font-size:15px;line-height:24px;color:var(--muted)}
+.cv-split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;margin-top:96px}
+.cv-split img{grid-column:1/span 5;position:sticky;top:calc(var(--st-sticky) + 24px);width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.cv-list{grid-column:7/span 6;margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.cv-list li{display:grid;grid-template-columns:40px 1fr;padding:24px 0;border-bottom:1px solid var(--line)}
+.cv-list li>span{padding-top:8px}
+.cv-list p{margin:8px 0 0;font-size:15px;line-height:24px;color:var(--muted)}
+
+/* 02 doba hojení */
+.cv-duration{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.cv-duration-table{grid-column:1/span 7}
+.cv-duration-table>div+div{margin-top:32px}
+.cv-duration-table h3{margin:0;padding-bottom:12px;border-bottom:1px solid var(--ink);font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.cv-duration-row{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:56px;border-bottom:1px solid var(--line)}
+.cv-duration-row span:first-child{font-size:20px;letter-spacing:-.01em}
+.cv-duration-row span:last-child{font-size:17px;font-variant-numeric:tabular-nums;text-align:right}
+.cv-duration aside{grid-column:9/span 4;position:sticky;top:calc(var(--st-sticky) + 24px)}
+.cv-duration aside img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.cv-note{margin-top:24px;padding:24px;background:#ebebe7}
+.cv-note h3{margin:0;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.cv-note p{margin:12px 0 0;font-size:15px;line-height:24px;color:var(--muted)}
+
+/* 03 průběh hojení: tmavý pás */
+.cv-dark{margin-top:var(--space-section);padding-bottom:var(--space-section);background:var(--ink);color:white}
+.cv-dark .st-label,.cv-dark .cv-head-intro p{color:rgba(255,255,255,.6)}
+.cv-healing{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.cv-healing h3{margin:0;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.6);font-size:24px;line-height:30px;font-weight:400;letter-spacing:-.02em}
+.cv-healing p,.cv-healing li{font-size:15px;line-height:24px;color:rgba(255,255,255,.7)}
+.cv-healing p{margin:14px 0 0}
+.cv-healing ul{margin:0;padding:0;list-style:none}
+.cv-healing li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.cv-healing li strong{font-weight:500;color:white}
+.cv-dark-note{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-top:64px;padding-top:24px;border-top:1px solid rgba(255,255,255,.6)}
+.cv-dark-note strong{font-size:11px;font-weight:400;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.cv-dark-note p{margin:0;max-width:760px;font-size:17px;line-height:26px}
+
+/* 04 nezletilí */
+.cv-ages{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cv-ages article{padding-top:24px;border-top:1px solid var(--ink)}
+.cv-ages span{display:block;font-size:var(--type-section);line-height:1;letter-spacing:-.04em}
+.cv-ages h3{margin:32px 0 0;font-size:24px;line-height:30px;font-weight:400;letter-spacing:-.02em}
+.cv-ages p{margin:12px 0 0;max-width:560px;font-size:15px;line-height:24px;color:var(--muted)}
+.cv-consent{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start;margin-top:64px;padding:48px;background:#ebebe7}
+.cv-consent h3{grid-column:1/span 4;margin:0;font-size:28px;line-height:34px;font-weight:400;letter-spacing:-.02em}
+.cv-consent>div{grid-column:6/span 7}
+.cv-consent p{margin:0 0 12px;font-size:15px;line-height:24px}
+.cv-consent-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:24px}
+.cv-consent-actions .text-link{margin:0}
+
+/* 05 FAQ: dvě kolonky */
+.cv-faq{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.cv-faq-head{grid-column:1/span 5;position:sticky;top:calc(var(--st-sticky) + 24px)}
+.cv-faq .care-guide-faq{grid-column:7/span 6;margin-top:0}
+.cv-faq .care-guide-faq-item button{grid-template-columns:40px minmax(0,1fr) 28px;gap:0;min-height:64px;padding:16px 0;font-size:18px;line-height:24px}
+.cv-faq .care-guide-faq-toggle{font-size:22px}
+.cv-faq .care-guide-faq-answer{margin-left:40px;max-width:none}
+.cv-faq .care-guide-faq-answer p{font-size:15px;line-height:24px;color:var(--muted)}
+
+@media(max-width:900px){
+  .st-head>.cv-head-intro{margin-top:20px}
+  .cv-steps{grid-template-columns:1fr;gap:12px}
+  .cv-steps h4{margin-top:20px}
+  .cv-split,.cv-duration,.cv-faq{display:block}
+  .cv-split{margin-top:64px}
+  .cv-split img{position:static;aspect-ratio:3/2;margin-bottom:32px}
+  .cv-duration aside{position:static;margin-top:48px}
+  .cv-duration aside img{aspect-ratio:3/2}
+  .cv-healing{grid-template-columns:1fr;gap:48px}
+  .cv-dark-note{grid-template-columns:1fr;gap:12px}
+  .cv-ages{grid-template-columns:1fr;gap:40px}
+  .cv-consent{display:block;padding:28px}
+  .cv-consent h3{margin-bottom:20px}
+  .cv-faq-head{position:static;margin-bottom:40px}
+}
+@media(max-width:600px){
+  .cv-steps article{padding:24px}
+  .cv-subtitle{font-size:24px;line-height:30px}
+  .care-v2 h4,.cv-ages h3,.cv-healing h3{font-size:20px;line-height:26px}
+  .cv-duration-row span:first-child{font-size:17px}
+  .cv-duration-row span:last-child{font-size:15px}
+  .cv-faq .care-guide-faq-item button{font-size:16px;line-height:22px}
+  .cv-faq .care-guide-faq-answer{margin-left:0}
+}
+@media(min-width:901px){.st-cta.booking-band h2{max-width:calc(100% - 420px)}}
