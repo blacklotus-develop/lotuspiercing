@@ -1700,3 +1700,5 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
 /* STUDIO / PRŮBĚH NÁVŠTĚVY: fotka je na výšku (2:3), na tabletu a telefonu ji neřežeme na šířku. */
 @media(max-width:900px){.st-visit-grid img{aspect-ratio:4/5;max-width:480px;object-position:50% 35%}}
 @media(max-width:600px){.st-visit-grid img{max-width:none}}
+/* HLAVNÍ STRÁNKA: nadpisy „Prostor…“, „Darujte něco osobního.“ a „Jsme připraveni…“ mají stejnou velikost jako ostatní sekce. */
+.home .studio-visual h2,.home .gift-banner h2,.home .visit h2{font-size:var(--type-section);line-height:1;letter-spacing:-.04em}
