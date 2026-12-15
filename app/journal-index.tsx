@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import ArrowIcon from "./arrow-icon";
 import Link from "./native-link";
-import styles from "./journal-index.module.css";
 import CoverImage from "./journal/cover-image";
 
 type Language = "cs" | "en";
@@ -39,12 +38,12 @@ const articles: Record<Language, JournalArticle[]> = {
   ],
 };
 
-const labels: Record<Language, { search: string; placeholder: string; all: string; results: string; empty: string; clear: string; read: string; categories: Record<Category, string> }> = {
+const labels: Record<Language, { search: string; placeholder: string; all: string; count: string; empty: string; clear: string; read: string; categories: Record<Category, string> }> = {
   cs: {
     search: "HLEDAT V JOURNALU",
     placeholder: "Např. titan, hojení, děti…",
     all: "VŠE",
-    results: "VÝSLEDKY",
+    count: "ČLÁNKŮ",
     empty: "Pro tento dotaz jsme nic nenašli.",
     clear: "VYMAZAT HLEDÁNÍ",
     read: "ČÍST",
@@ -54,7 +53,7 @@ const labels: Record<Language, { search: string; placeholder: string; all: strin
     search: "SEARCH THE JOURNAL",
     placeholder: "Try titanium, healing, children…",
     all: "ALL",
-    results: "RESULTS",
+    count: "ARTICLES",
     empty: "No articles match this search.",
     clear: "CLEAR SEARCH",
     read: "READ",
@@ -86,36 +85,49 @@ export default function JournalIndex({ lang }: { lang: Language }) {
     setCategory("all");
   };
 
-  return (
-    <section className={`${styles.browser} frame`} aria-label={copy.search}>
-      <div className={styles.tools}>
-        <label className={styles.search}>
-          <span>{copy.search}</span>
-          <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.placeholder} type="search" />
-        </label>
-        <div className={styles.filters} aria-label={lang === "cs" ? "Filtrovat podle tématu" : "Filter by topic"}>
-          <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")}>{copy.all}</button>
-          {(Object.keys(copy.categories) as Category[]).map((key) => <button type="button" key={key} aria-pressed={category === key} onClick={() => setCategory(key)}>{copy.categories[key]}</button>)}
-        </div>
-        <div className={styles.meta} aria-live="polite"><span>{copy.results}</span><b>{String(filtered.length).padStart(2, "0")} / {String(list.length).padStart(2, "0")}</b></div>
-      </div>
+  const band = lang === "cs"
+    ? { label: "KONZULTACE", title: "Máte otázku ke svému piercingu?", text: "Rádi poradíme osobně — při konzultaci ve studiu.", button: "REZERVOVAT KONZULTACI" }
+    : { label: "CONSULTATION", title: "Have a question about your piercing?", text: "We are happy to advise you in person, during a consultation at the studio.", button: "BOOK A CONSULTATION" };
 
-      {filtered.length > 0 ? (
-        <div className={`article-index has-covers ${styles.results}`}>
-          {filtered.map((article) => <Link href={lang === "cs" ? `/journal/${article.slug}` : `/en/journal/${article.slug}`} key={article.slug}>
-            <CoverImage lang={lang} slug={article.slug} sizes="(max-width: 600px) 84px, 120px" />
-            <span>{article.number} / {article.label}</span>
-            <h2>{article.title}</h2>
-            <p>{article.excerpt}</p>
-            <b>{copy.read} / {article.time} MIN <ArrowIcon /></b>
-          </Link>)}
+  return (
+    <>
+      <section className="jl frame" aria-label={copy.search}>
+        <div className="jl-tools">
+          <label className="jl-search">
+            <span className="visually-hidden">{copy.search}</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" /><path d="M9.5 9.5L13 13" stroke="currentColor" /></svg>
+            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={copy.placeholder} type="search" />
+          </label>
+          <div className="jl-filters" role="group" aria-label={lang === "cs" ? "Filtrovat podle tématu" : "Filter by topic"}>
+            <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")}>{copy.all}</button>
+            {(Object.keys(copy.categories) as Category[]).map((key) => <button type="button" key={key} aria-pressed={category === key} onClick={() => setCategory(key)}>{copy.categories[key]}</button>)}
+          </div>
+          <p className="jl-meta" aria-live="polite">{String(filtered.length).padStart(2, "0")} / {String(list.length).padStart(2, "0")} {copy.count}</p>
         </div>
-      ) : (
-        <div className={styles.empty}>
-          <p>{copy.empty}</p>
-          <button type="button" onClick={reset}>{copy.clear} <ArrowIcon /></button>
-        </div>
-      )}
-    </section>
+
+        {filtered.length > 0 ? (
+          <div className="jl-grid">
+            {filtered.map((article) => <Link className="jcard" href={lang === "cs" ? `/journal/${article.slug}` : `/en/journal/${article.slug}`} key={article.slug}>
+              <CoverImage lang={lang} slug={article.slug} sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 420px" />
+              <span>{article.number} / {article.label}</span>
+              <h2>{article.title}</h2>
+              <p>{article.excerpt}</p>
+              <b>{copy.read} · {Number(article.time)} MIN <ArrowIcon /></b>
+            </Link>)}
+          </div>
+        ) : (
+          <div className="jl-empty">
+            <p>{copy.empty}</p>
+            <button type="button" onClick={reset}>{copy.clear} <ArrowIcon /></button>
+          </div>
+        )}
+      </section>
+      <section className="booking-band frame st-cta">
+        <p>{band.label}</p>
+        <h2>{band.title}</h2>
+        <p className="st-cta-text">{band.text}</p>
+        <Link className="button button-light" href="https://n571820.alteg.io/">{band.button} <ArrowIcon /></Link>
+      </section>
+    </>
   );
 }
