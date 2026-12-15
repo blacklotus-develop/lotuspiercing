@@ -1724,3 +1724,8 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
   .st-photo img{aspect-ratio:5/2}
 }
 @media(min-width:2400px){:root{--frame-max:1920px}}
+/* ČLÁNKY: karty v jedné řadě mají nadpis, perex i spodní linku „ČÍST“ na stejné úrovni (subgrid). */
+@supports (grid-template-rows:subgrid){
+  .jl-grid .jcard{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0}
+  .jl-grid .jcard b{align-self:start}
+}
