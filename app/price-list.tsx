@@ -61,6 +61,8 @@ function EarScheme({
     <figure className="ear-scheme">
       <img
         src="/assets/ear-piercing-scheme.webp"
+        srcSet="/assets/ear-piercing-scheme-700.webp 700w, /assets/ear-piercing-scheme.webp 1071w"
+        sizes="(max-width: 900px) 100vw, 40vw"
         alt="Ear piercing placement map: lobe, helix, rook, tragus, conch, flat, daith, forward helix and industrial"
       />
       <div className="ear-scheme-hotspots">

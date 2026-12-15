@@ -43,7 +43,7 @@ export default function Home() {
         <div className="hero-topline"><span>[ PIERCINGOVÉ STUDIO / PRAHA ]</span><a className="hero-coords" href="https://maps.app.goo.gl/gQLt5m7vFCdRuKzTA" target="_blank" rel="noopener noreferrer" aria-label="Otevřít Black Lotus v Google Maps">50°03&apos;52.3&quot;N / 14°27&apos;09.9&quot;E <span><ArrowIcon /></span></a></div>
         <div className="hero-copy">
           <p className="eyebrow light">BLACK LOTUS / OD ROKU 2015</p>
-          <h1>PIERCING<br />S DŮRAZEM<br />NA DETAIL</h1>
+          <h1 className="hero-title-fit">PIERCING<br /><span className="nowrap">S DŮRAZEM</span><br />NA DETAIL</h1>
           <div className="hero-action-row">
             <p>Precizní aplikace. Implantátový titan.<br />Klidný a profesionální přístup.</p>
             <Link href="/rezervace" className="button button-light">REZERVOVAT TERMÍN <span><ArrowIcon /></span></Link>
@@ -61,7 +61,7 @@ export default function Home() {
       <ServicesShowcase lang="cs" index="01" />
 
       <section className="studio-visual">
-        <img src="/assets/prostor-studio.webp" alt="Pracovní prostor Black Lotus se zelenou stěnou, umyvadlem a parním autoklávem" />
+        <img src="/assets/prostor-studio.webp" srcSet="/assets/prostor-studio-960.webp 960w, /assets/prostor-studio.webp 1672w" sizes="100vw" alt="Pracovní prostor Black Lotus se zelenou stěnou, umyvadlem a parním autoklávem" />
         <div className="studio-overlay" />
         <div className="studio-visual-copy frame">
           <SectionIndex index="02" label="PROSTOR" light />

@@ -104,7 +104,7 @@ export default function StudioPage({ lang }: { lang: Lang }) {
   );
   const piercer = (name: string, img: string, alt: string, role: string, text: string, book: string, href: string) => (
     <article className="st-piercer">
-      <img src={img} alt={alt} loading="lazy" />
+      <img src={img} srcSet={`${img.replace(".webp", "-800.webp")} 800w, ${img} 1333w`} sizes="(max-width: 600px) 75vw, (max-width: 900px) 100vw, 50vw" alt={alt} loading="lazy" />
       <span>{role}</span>
       <h3>{name}</h3>
       <p>{text}</p>
@@ -123,7 +123,7 @@ export default function StudioPage({ lang }: { lang: Lang }) {
 
       <StudioTabs label={s("onPage")} items={t.nav as string[][]} />
 
-      <div className="st-photo frame"><img src="/assets/studio-intro-reception.webp" alt={s("introAlt")} /></div>
+      <div className="st-photo frame"><img src="/assets/studio-intro-reception.webp" srcSet="/assets/studio-intro-reception-800.webp 800w, /assets/studio-intro-reception-1280.webp 1280w, /assets/studio-intro-reception.webp 2560w" sizes="100vw" fetchPriority="high" alt={s("introAlt")} /></div>
 
       <section id="story" className="st-section st-story frame">
         <div><p className="st-label">{s("storyLabel")}</p><h2>{s("storyTitle")}</h2></div>

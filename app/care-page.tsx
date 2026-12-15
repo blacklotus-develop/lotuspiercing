@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Script from "next/script";
+import AltegioWidget from "./altegio-widget";
 import ArrowIcon from "./arrow-icon";
 import { Footer, Header, type Lang } from "./site";
 import StudioTabs from "./studio-tabs";
@@ -154,6 +154,6 @@ export default function CarePage({ lang }: { lang: Lang }) {
       <a href="https://n571820.alteg.io/" data-url="https://n571820.alteg.io/" className="button button-light ms_booking">{t.consultButton} <ArrowIcon /></a>
     </section>
     <Footer lang={lang} />
-    <Script src="https://w571820.alteg.io/widgetJS" strategy="afterInteractive" />
+    <AltegioWidget />
   </main>;
 }

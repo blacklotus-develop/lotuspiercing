@@ -1,4 +1,4 @@
-import Script from "next/script";
+import AltegioWidget from "./altegio-widget";
 import ArrowIcon from "./arrow-icon";
 import Link from "./native-link";
 import ContactMap from "./contact-map";
@@ -75,6 +75,6 @@ export default function ContactPage({ lang }: { lang: Lang }) {
       <p className="st-cta-text">{t.bookingText}</p>
       <a href={BOOKING} data-url={BOOKING} className="button button-light ms_booking">{t.bookingButton} <ArrowIcon /></a>
     </section>
-    <Script src="https://w571820.alteg.io/widgetJS" strategy="afterInteractive" />
+    <AltegioWidget />
   </PageShell>;
 }

@@ -1,9 +1,8 @@
-import Script from "next/script";
+import AltegioWidget from "./altegio-widget";
 import ArrowIcon from "./arrow-icon";
 import Link from "./native-link";
 import { PageShell, type Lang } from "./site";
 
-const widgetScript = "https://w571820.alteg.io/widgetJS";
 const bookings = {
   general: "https://n571820.alteg.io",
   alex: "https://n1487262.alteg.io",
@@ -58,7 +57,7 @@ export default function BookingPage({ lang }: { lang: Lang }) {
       <div className="bk-cards">{t.cards.map(card => {
         const url = bookings[card.key as keyof typeof bookings];
         return <article key={card.key} className={`bk-card${card.dark ? " is-dark" : ""}`}>
-          <img src={card.img} alt={card.alt} loading="lazy" decoding="async" />
+          <img src={card.img} srcSet={`${card.img.replace(".webp", "-800.webp")} 800w, ${card.img} ${card.img.includes("reception") ? 2560 : 1333}w`} sizes="(max-width: 900px) 100vw, 33vw" alt={card.alt} loading="lazy" decoding="async" />
           <div>
             <span>{card.role}</span>
             <h3>{card.name}</h3>
@@ -86,6 +85,6 @@ export default function BookingPage({ lang }: { lang: Lang }) {
         <a href="tel:+420777547240" className="ct-row"><span>{t.phone}</span><strong>+420 777 547 240</strong><b>{t.call} <ArrowIcon /></b></a>
       </div>
     </section>
-    <Script src={widgetScript} strategy="afterInteractive" />
+    <AltegioWidget />
   </PageShell>;
 }
