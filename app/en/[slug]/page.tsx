@@ -135,16 +135,16 @@ const pages: Record<string, () => React.ReactNode> = { studio: () => <StudioPage
 // Title and description of each page for Google and social previews.
 const seo: Record<string, { title: string; description: string }> = {
   studio: {
-    title: "Studio & team | Black Lotus Piercing Prague",
-    description: "Piercing studio in Prague. Meet our piercers Alex and Maky, see our sterilisation process and what to expect during your visit.",
+    title: "Piercing Studio Prague – Team & Sterilisation | Black Lotus",
+    description: "Piercing studio in Prague since 2015. Meet our piercers Alex and Maky, see how we sterilise every tool and what to expect during your visit.",
   },
   cenik: {
     title: "Piercing Prices Prague – Ear, Nose, Septum | Black Lotus",
     description: "Piercing prices in Prague: ear, helix, nostril, septum, belly button and dermal. Basic implant-grade titanium jewellery included with standard piercings.",
   },
   care: {
-    title: "Piercing aftercare & healing | Black Lotus Piercing Prague",
-    description: "How to care for a new piercing, typical healing times and the rules for minors. A practical guide from Black Lotus.",
+    title: "Piercing Aftercare & Healing Times | Black Lotus Prague",
+    description: "How to care for a new piercing, how long ear, nose, septum or belly piercings take to heal and what is normal. Rules for minors and FAQ.",
   },
   journal: {
     title: "Piercing journal | Black Lotus Piercing Prague",

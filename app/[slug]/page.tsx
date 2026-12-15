@@ -135,16 +135,16 @@ const pages: Record<string, () => React.ReactNode> = { studio: () => <StudioPage
 // Заголовок и описание каждой страницы для Google и соцсетей.
 const seo: Record<string, { title: string; description: string }> = {
   studio: {
-    title: "Studio a tým | Black Lotus Piercing Praha",
-    description: "Piercingové studio v Praze. Seznamte se s piercery Alexem a Maky, s naším sterilizačním procesem a s tím, jak probíhá návštěva.",
+    title: "Piercingové studio Praha – tým a sterilizace | Black Lotus",
+    description: "Piercingové studio v Praze od roku 2015. Seznamte se s piercery Alexem a Maky, s naším postupem sterilizace a s tím, jak probíhá návštěva.",
   },
   cenik: {
     title: "Ceník piercingu Praha – ucho, nos, septum | Black Lotus",
     description: "Ceny piercingu v Praze: ucho, helix, nos, septum, pupík i dermál. Základní šperk z implantátového titanu je u standardních aplikací v ceně.",
   },
   care: {
-    title: "Péče o piercing a hojení | Black Lotus Piercing Praha",
-    description: "Jak pečovat o nový piercing, jak dlouho se hojí jednotlivá místa a jaké podmínky platí pro nezletilé. Praktický průvodce od Black Lotus.",
+    title: "Péče o piercing a doba hojení | Black Lotus Piercing Praha",
+    description: "Jak pečovat o nový piercing, jak dlouho se hojí ucho, nos, septum či pupík a co je při hojení normální. Pravidla pro nezletilé a časté otázky.",
   },
   journal: {
     title: "Články o piercingu | Black Lotus Piercing Praha",
