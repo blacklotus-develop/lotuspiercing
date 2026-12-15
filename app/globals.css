@@ -1697,3 +1697,6 @@ main.page .page-hero{padding-top:96px;padding-bottom:64px;border-bottom:0}
   .st-piercer p+.button{margin-top:24px}
   .st-piercer p{margin-bottom:auto}
 }
+/* STUDIO / PRŮBĚH NÁVŠTĚVY: fotka je na výšku (2:3), na tabletu a telefonu ji neřežeme na šířku. */
+@media(max-width:900px){.st-visit-grid img{aspect-ratio:4/5;max-width:480px;object-position:50% 35%}}
+@media(max-width:600px){.st-visit-grid img{max-width:none}}
