@@ -1,5 +1,6 @@
 import MobileMenu from "./mobile-menu";
 import MainNav from "./main-nav";
+import { CookieSettingsButton } from "./cookie-banner";
 import ArrowIcon from "./arrow-icon";
 import Link from "./native-link";
 
@@ -40,7 +41,7 @@ export function Footer({ lang = "cs" }: { lang?: Lang }) {
       <div><span>{lang === "cs" ? "NAVIGACE" : "NAVIGATION"}</span>{nav[lang].map(([label, page]) => <Link key={page} href={pathFor(lang, page)}>{label}</Link>)}</div>
       <div><span>{lang === "cs" ? "KONTAKT" : "CONTACT"}</span><a href="tel:+420777547240">+420 777 547 240</a><a href="mailto:piercingprague@gmail.com">piercingprague@gmail.com</a><p>Petrohradská 388/22<br />Praha 10 — Vršovice</p></div>
       <div><span>{lang === "cs" ? "SOCIÁLNÍ SÍTĚ" : "SOCIAL"}</span><a href="https://www.instagram.com/lotus.piercing/">INSTAGRAM <ArrowIcon /></a><a href="https://www.facebook.com/blpiercingstudio/">FACEBOOK <ArrowIcon /></a></div>
-      <p className="copyright">© BLACK LOTUS {lang === "cs" ? "PIERCINGOVÉ STUDIO" : "PIERCING STUDIO"} / 2015—2026</p>
+      <p className="copyright">© BLACK LOTUS {lang === "cs" ? "PIERCINGOVÉ STUDIO" : "PIERCING STUDIO"} / 2015—2026<span className="footer-legal"><Link href={lang === "cs" ? "/cookies" : "/en/cookies"}>{lang === "cs" ? "ZÁSADY COOKIES" : "COOKIE POLICY"}</Link><CookieSettingsButton label={lang === "cs" ? "NASTAVENÍ COOKIES" : "COOKIE SETTINGS"} /></span></p>
     </footer>
   );
 }

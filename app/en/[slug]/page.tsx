@@ -10,6 +10,7 @@ import StudioPage from "../../studio-page";
 import BookingPage from "../../booking-page";
 import CarePage from "../../care-page";
 import ContactPage from "../../contact-page";
+import CookiesPage from "../../cookies-page";
 import GiftCardOptions from "../../gift-card-options";
 
 const priceGroups = [
@@ -133,7 +134,7 @@ function GiftCard() {
   </PageShell>;
 }
 
-const pages: Record<string, () => React.ReactNode> = { studio: () => <StudioPage lang="en" />, cenik: Cenik, work: Work, care: Care, journal: Journal, contact: Contact, booking: Booking, "gift-card": GiftCard };
+const pages: Record<string, () => React.ReactNode> = { studio: () => <StudioPage lang="en" />, cenik: Cenik, work: Work, care: Care, journal: Journal, contact: Contact, booking: Booking, "gift-card": GiftCard, cookies: () => <CookiesPage lang="en" /> };
 
 // Title and description of each page for Google and social previews.
 const seo: Record<string, { title: string; description: string }> = {
@@ -164,6 +165,10 @@ const seo: Record<string, { title: string; description: string }> = {
   booking: {
     title: "Book an appointment | Black Lotus Piercing Prague",
     description: "Book your piercing online. Choose the service, your piercer and a time that suits you.",
+  },
+  cookies: {
+    title: "Cookie policy | Black Lotus Piercing Prague",
+    description: "Which cookies the Black Lotus Piercing website uses, what they are for and how to change your consent.",
   },
   "gift-card": {
     title: "Piercing gift card | Black Lotus Piercing Prague",

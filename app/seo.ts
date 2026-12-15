@@ -20,7 +20,7 @@ export const SITE_NAME = "Black Lotus Piercing Studio";
 export const OG_IMAGE = { url: "/og-image.jpg", width: 1200, height: 630, alt: "Black Lotus Piercing Studio — piercing v Praze" };
 
 /** Страницы, которые есть на обоих языках: /<slug> и /en/<slug>. */
-export const PAGE_SLUGS = ["studio", "cenik", "work", "care", "journal", "contact", "booking", "gift-card"] as const;
+export const PAGE_SLUGS = ["studio", "cenik", "work", "care", "journal", "contact", "booking", "gift-card", "cookies"] as const;
 
 /**
  * Заголовок, описание, canonical и языковые версии для страницы, у которой есть CZ и EN вариант.
