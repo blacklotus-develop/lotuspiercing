@@ -5,7 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "../../native-link";
 import { pageMetadata } from "../../seo";
-import { PageShell, SectionIndex } from "../../site";
+import { PageShell } from "../../site";
 import StudioPage from "../../studio-page";
 import BookingPage from "../../booking-page";
 import CarePage from "../../care-page";
@@ -106,11 +106,6 @@ function Cenik() {
     <section className="booking-band frame"><p>[ CONSULTATION INCLUDED WITH THE PROCEDURE ]</p><h2>Not sure what fits<br />your anatomy?</h2><Link href="/en/booking" className="button button-light">BOOK APPOINTMENT <ArrowIcon /></Link></section>
   </PageShell>;
 }
-function Work() {
-  return <PageShell lang="en" slug="work" eyebrow="03 / WORK" title={<>BODY<br />ARCHIVE.</>} intro="Selected work arranged as a technical archive. Placement, material and anatomy — without visual noise.">
-    <section className="archive frame"><figure className="archive-wide"><img src="/assets/hero.webp" alt="Helix piercing"/><figcaption><span>001 / HELIX</span><span>EAR · TITANIUM · 2026</span></figcaption></figure><figure><img src="/assets/conch.webp" alt="Conch piercing"/><figcaption><span>002 / CONCH</span><span>EAR · TITANIUM · 2026</span></figcaption></figure><figure><img src="/assets/nostril.webp" alt="Nostril piercing"/><figcaption><span>003 / NOSTRIL</span><span>FACE · TITANIUM · 2026</span></figcaption></figure><figure className="archive-object"><img src="/assets/titanium.webp" alt="Titanium labret"/><figcaption><span>004 / OBJECT</span><span>ASTM F-136 · SCALE 04:01</span></figcaption></figure></section>
-  </PageShell>;
-}
 
 function Care() {
   return <CarePage lang="en" />;
@@ -134,7 +129,7 @@ function GiftCard() {
   </PageShell>;
 }
 
-const pages: Record<string, () => React.ReactNode> = { studio: () => <StudioPage lang="en" />, cenik: Cenik, work: Work, care: Care, journal: Journal, contact: Contact, booking: Booking, "gift-card": GiftCard, cookies: () => <CookiesPage lang="en" /> };
+const pages: Record<string, () => React.ReactNode> = { studio: () => <StudioPage lang="en" />, cenik: Cenik, care: Care, journal: Journal, contact: Contact, booking: Booking, "gift-card": GiftCard, cookies: () => <CookiesPage lang="en" /> };
 
 // Title and description of each page for Google and social previews.
 const seo: Record<string, { title: string; description: string }> = {
@@ -145,10 +140,6 @@ const seo: Record<string, { title: string; description: string }> = {
   cenik: {
     title: "Piercing prices in Prague | Black Lotus Piercing Studio",
     description: "Current piercing prices in Prague. Basic ASTM F-136 implant-grade titanium jewelry is included with standard piercing services.",
-  },
-  work: {
-    title: "Piercing portfolio | Black Lotus Piercing Prague",
-    description: "Examples of our work: helix, conch, nostril and more, with ASTM F-136 implant-grade titanium jewelry.",
   },
   care: {
     title: "Piercing aftercare & healing | Black Lotus Piercing Prague",
@@ -183,5 +174,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMetadata({ lang: "en", cs: `/${slug}`, en: `/en/${slug}`, ...page });
 }
 
-export function generateStaticParams() { return [...Object.keys(pages), "piercing"].map(slug => ({ slug })); }
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; if (slug === "piercing") permanentRedirect("/en/cenik"); const Component = pages[slug]; if (!Component) notFound(); return <Component />; }
+export function generateStaticParams() { return [...Object.keys(pages), "piercing", "work"].map(slug => ({ slug })); }
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; if (slug === "piercing") permanentRedirect("/en/cenik"); if (slug === "work") permanentRedirect("/en/studio"); const Component = pages[slug]; if (!Component) notFound(); return <Component />; }

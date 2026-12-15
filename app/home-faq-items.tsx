@@ -18,7 +18,7 @@ export function faqItems(lang: Lang): { q: string; a: ReactNode }[] {
     { q: "Can I pay by card?", a: <p>Yes. We have a payment terminal in the studio, so you can pay by card.</p> },
     { q: "Can I bring my own jewelry?", a: <><p>Only if its material, size, construction and suitability for sterilisation can be safely verified. We do not use unmarked jewelry from the internet or jewelry previously worn by another person for a new piercing.</p>{more("/en/journal/titanium-vs-surgical-steel", "ABOUT JEWELRY MATERIALS")}</> },
     { q: "Can I bring someone with me?", a: <p>Yes, you are welcome to bring someone along.</p> },
-    { q: "Do you offer gift vouchers?", a: <><p>Yes. Black Lotus gift vouchers are available in printed and digital form, from CZK 1,000.</p>{more("/en/gift-card", "GIFT VOUCHERS")}</> },
+    { q: "Do you offer gift vouchers?", a: <><p>Yes. Black Lotus gift vouchers are available in printed and digital form, from CZK 1,000, and valid for 3 months from purchase.</p>{more("/en/gift-card", "GIFT VOUCHERS")}</> },
     { q: "Where do I find you?", a: <><p>You will find us at Petrohradská 388/22, Prague 10 – Vršovice.</p>{more("/en/contact", "CONTACT AND DIRECTIONS")}</> },
   ];
   return [
@@ -33,7 +33,7 @@ export function faqItems(lang: Lang): { q: string; a: ReactNode }[] {
     { q: "Mohu platit kartou?", a: <p>Ano. Ve studiu máme platební terminál, platit můžete kartou.</p> },
     { q: "Mohu si přinést vlastní šperk?", a: <><p>Pouze pokud lze bezpečně ověřit jeho materiál, rozměr, konstrukci a možnost sterilizace. Neoznačený šperk z internetu ani šperk dříve nošený jinou osobou pro první aplikaci nepoužíváme.</p>{more("/journal/titan-vs-chirurgicka-ocel", "O MATERIÁLECH ŠPERKŮ")}</> },
     { q: "Mohu přijít s doprovodem?", a: <p>Ano, doprovod si s sebou vzít můžete.</p> },
-    { q: "Nabízíte dárkové poukazy?", a: <><p>Ano. Dárkové poukazy Black Lotus jsou dostupné v tištěné i digitální podobě, v hodnotě od 1 000 Kč.</p>{more("/gift-card", "DÁRKOVÉ POUKAZY")}</> },
+    { q: "Nabízíte dárkové poukazy?", a: <><p>Ano. Dárkové poukazy Black Lotus jsou dostupné v tištěné i digitální podobě, v hodnotě od 1 000 Kč, s platností 3 měsíce od zakoupení.</p>{more("/gift-card", "DÁRKOVÉ POUKAZY")}</> },
     { q: "Kde vás najdu?", a: <><p>Najdete nás na adrese Petrohradská 388/22, Praha 10 – Vršovice.</p>{more("/contact", "KONTAKT A DOPRAVA")}</> },
   ];
 }
