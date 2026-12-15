@@ -23,8 +23,8 @@ const studioLinks = [
 
 export const metadata = pageMetadata({
   lang: "cs", cs: "/", en: "/en",
-  title: "Black Lotus Piercing Studio | Piercing v Praze",
-  description: "Profesionální piercingové studio v Praze 10 – Vršovicích. Implantátový titan ASTM F-136, důsledná sterilizace, individuální přístup a online rezervace.",
+  title: "Piercing Praha | Black Lotus Piercing Studio",
+  description: "Piercingové studio v Praze od roku 2015. Šperky z implantátového titanu, důsledná sterilizace a klidný, individuální přístup. Rezervace online.",
 });
 
 

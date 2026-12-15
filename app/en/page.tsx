@@ -23,8 +23,8 @@ const studioLinks = [
 
 export const metadata = pageMetadata({
   lang: "en", cs: "/", en: "/en",
-  title: "Black Lotus Piercing Studio | Piercing in Prague",
-  description: "Professional piercing studio in Prague 10 – Vršovice. ASTM F-136 implant-grade titanium, controlled sterilisation, individual care and online booking.",
+  title: "Piercing Studio in Prague | Black Lotus Piercing",
+  description: "Professional piercing studio in Prague since 2015. Implant-grade titanium jewellery, strict sterilisation and a calm, personal approach. Book online.",
 });
 
 

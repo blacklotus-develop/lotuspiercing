@@ -139,8 +139,8 @@ const seo: Record<string, { title: string; description: string }> = {
     description: "Piercing studio in Prague. Meet our piercers Alex and Maky, see our sterilisation process and what to expect during your visit.",
   },
   cenik: {
-    title: "Piercing prices in Prague | Black Lotus Piercing Studio",
-    description: "Current piercing prices in Prague. Basic ASTM F-136 implant-grade titanium jewelry is included with standard piercing services.",
+    title: "Piercing Prices Prague – Ear, Nose, Septum | Black Lotus",
+    description: "Piercing prices in Prague: ear, helix, nostril, septum, belly button and dermal. Basic implant-grade titanium jewellery included with standard piercings.",
   },
   care: {
     title: "Piercing aftercare & healing | Black Lotus Piercing Prague",

@@ -139,8 +139,8 @@ const seo: Record<string, { title: string; description: string }> = {
     description: "Piercingové studio v Praze. Seznamte se s piercery Alexem a Maky, s naším sterilizačním procesem a s tím, jak probíhá návštěva.",
   },
   cenik: {
-    title: "Ceník piercingu Praha | Black Lotus Piercing Studio",
-    description: "Aktuální ceny piercingu v Praze. Základní šperk z implantátového titanu ASTM F-136 je u standardních aplikací součástí ceny.",
+    title: "Ceník piercingu Praha – ucho, nos, septum | Black Lotus",
+    description: "Ceny piercingu v Praze: ucho, helix, nos, septum, pupík i dermál. Základní šperk z implantátového titanu je u standardních aplikací v ceně.",
   },
   care: {
     title: "Péče o piercing a hojení | Black Lotus Piercing Praha",
